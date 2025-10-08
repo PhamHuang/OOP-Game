@@ -6,7 +6,6 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
-import com.formdev.flatlaf.FlatLightLaf;
 
 public class Board extends JPanel {
 
@@ -56,33 +55,7 @@ public class Board extends JPanel {
     }
     //Mở cửa sổ Setting
     private void openSettingWindow(){
-        try {
-            UIManager.setLookAndFeel(new FlatLightLaf());
-        } catch (Exception e){
-            e.printStackTrace();
-        }
-
-        JFrame frame = new JFrame("SETTING");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(200,300);
-        frame.setLayout(new BorderLayout());
-
-        JPanel panelDoHoa = new JPanel();
-        panelDoHoa.setBorder(BorderFactory.createTitledBorder("Đồ hoạ"));
-        panelDoHoa.setLayout(new FlowLayout(FlowLayout.CENTER),20,10);
-
-        JRadioButton thap = new JRadioButton("Thấp");
-        JRadioButton trungbinh = new JRadioButton("Trung Bình");
-        JRadioButton cao = new JRadioButton("Cao", true);
-
-        ButtonGroup group = new ButtonGroup();
-        group.add(thap);
-        group.add(trungbinh);
-        group.add(cao);
-
-        panelDoHoa.add(thap);
-        panelDoHoa.add(trungbinh);
-        panelDoHoa.add(cao);
+    
     }
 
     // Hàm kiểm tra chuột nó nằm trên dòng chữ nào không
