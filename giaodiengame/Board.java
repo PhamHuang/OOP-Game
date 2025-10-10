@@ -10,7 +10,7 @@ import javax.swing.*;
 public class Board extends JPanel {
 
     private static final long serialVersionUID = 490905409104883233L;
-    private String[] texts = {"RESUME", "NEW START", "SETTING"};
+    private String[] texts = {"RESUME", "NEW GAME", "SETTING"};
     private int hoverIndex = -1;
     public Board() {
         
@@ -45,8 +45,8 @@ public class Board extends JPanel {
             case "RESUME":
                 
                 break;
-            case "NEW START":
-                
+            case "NEW GAME":
+                openNewStartWindow();
                 break;
             case "SETTING":
                openSettingWindow();
@@ -72,7 +72,23 @@ public class Board extends JPanel {
         parentFrame.repaint();
     }
 }
+    //Mở cửa sổ NEW GAME
+    private void openNewStartWindow() {
+        JFrame fatherFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+        if(fatherFrame != null) {
+            fatherFrame.getContentPane().removeAll();
+            fatherFrame.getContentPane().repaint();
+            fatherFrame.getContentPane().revalidate();
 
+        JPanel settingPanel = new JPanel();
+        settingPanel.setBackground(Color.WHITE);
+        settingPanel.add(new JLabel("Đây là giao diện New Game!"));
+        fatherFrame.add(settingPanel);
+
+        fatherFrame.revalidate();
+        fatherFrame.repaint();
+        }
+    }
 
     // Hàm kiểm tra chuột nó nằm trên dòng chữ nào không
     private int getHoveredIndex(int x, int y) {
