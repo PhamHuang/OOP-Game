@@ -80,10 +80,8 @@ public class Board extends JPanel {
             fatherFrame.getContentPane().repaint();
             fatherFrame.getContentPane().revalidate();
 
-        JPanel settingPanel = new JPanel();
-        settingPanel.setBackground(Color.WHITE);
-        settingPanel.add(new JLabel("Đây là giao diện New Game!"));
-        fatherFrame.add(settingPanel);
+        NewGame NewGame1 = new NewGame();
+        fatherFrame.getContentPane().add(NewGame1);
 
         fatherFrame.revalidate();
         fatherFrame.repaint();
