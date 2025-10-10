@@ -46,7 +46,7 @@ public class Board extends JPanel {
                 
                 break;
             case "NEW START":
-
+                
                 break;
             case "SETTING":
                openSettingWindow();
@@ -54,9 +54,25 @@ public class Board extends JPanel {
         }
     }
     //Mở cửa sổ Setting
-    private void openSettingWindow(){
-    
+    private void openSettingWindow() {
+    // Lấy cửa sổ cha chứa JPanel này
+    JFrame parentFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+    if (parentFrame != null) {
+        parentFrame.getContentPane().removeAll(); // Xóa toàn bộ thành phần trên cửa sổ
+        parentFrame.getContentPane().repaint();
+        parentFrame.getContentPane().revalidate();
+
+        // Có thể thêm nội dung Setting mới vào đây
+        JPanel settingPanel = new JPanel();
+        settingPanel.setBackground(Color.WHITE);
+        settingPanel.add(new JLabel("Đây là giao diện Setting!"));
+        parentFrame.add(settingPanel);
+
+        parentFrame.revalidate();
+        parentFrame.repaint();
     }
+}
+
 
     // Hàm kiểm tra chuột nó nằm trên dòng chữ nào không
     private int getHoveredIndex(int x, int y) {
