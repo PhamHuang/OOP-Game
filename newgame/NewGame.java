@@ -1,20 +1,26 @@
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
 
-import javax.swing.Timer;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
 public class NewGame extends JPanel  {
+    public static final int GAME_WIDTH = 400;
+    public static final int GAME_HEIGHT = 600;
     private Image background;
-    private Ball ball;
+    Ball ball;
+    Paddle paddle;
+
     public NewGame() {
          background = new ImageIcon("newgame.png").getImage();
-
-         ball = new Ball(100, 100, 10, this);
+         paddle = new Paddle(200, 560, 110, 50, 8);
+         ball = new Ball(100, 100, 10, this, paddle);
          ball.start();
+        requestFocusInWindow();
+        setFocusable(true);
+        addKeyListener(this.paddle);
+
     }
     
     @Override
@@ -29,5 +35,9 @@ public class NewGame extends JPanel  {
 
         g.setColor(Color.WHITE);
         g.fillOval(ball.x, ball.y, ball.diameter, ball.diameter);
+        
+        if(paddle != null) {
+            paddle.draw(g);
+        }
     }
 }

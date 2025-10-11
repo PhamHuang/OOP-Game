@@ -82,6 +82,7 @@ public class Board extends JPanel {
 
         NewGame NewGame1 = new NewGame();
         fatherFrame.getContentPane().add(NewGame1);
+        NewGame1.requestFocusInWindow();
 
         fatherFrame.revalidate();
         fatherFrame.repaint();
