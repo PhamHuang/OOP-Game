@@ -39,7 +39,7 @@ public class Ball implements ActionListener {
 
     public void checkCollisionWithPaddle() {
         Rectangle ballRect = new Rectangle(x,y,diameter,diameter);
-        Rectangle paddleRect = new Rectangle(paddle.x, paddle.y, paddle.width, paddle.height-49);
+        Rectangle paddleRect = new Rectangle(paddle.x, paddle.y + 27, paddle.width, paddle.height - 60);
 
         if(ballRect.intersects(paddleRect)) {
             speedY *= -1;
@@ -47,3 +47,4 @@ public class Ball implements ActionListener {
         }
     }
 }
+
