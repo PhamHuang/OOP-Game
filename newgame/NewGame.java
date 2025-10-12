@@ -14,7 +14,7 @@ public class NewGame extends JPanel  {
 
     public NewGame() {
          background = new ImageIcon("newgame.png").getImage();
-         paddle = new Paddle(200, 560, 110, 50, 8);
+         paddle = new Paddle(200, 500, 110, 110, 8);
          ball = new Ball(100, 100, 10, this, paddle);
          ball.start();
         requestFocusInWindow();
@@ -41,3 +41,4 @@ public class NewGame extends JPanel  {
         }
     }
 }
+
