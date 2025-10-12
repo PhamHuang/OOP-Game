@@ -1,10 +1,11 @@
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.awt.event.MouseMotionListener;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-public class Paddle implements MouseListener { // Implement MouseListener
+public class Paddle implements MouseMotionListener { 
     public int x, y, width, height, speed;
     private boolean leftPressed = false;
     private boolean rightPressed = false;
@@ -38,31 +39,10 @@ public class Paddle implements MouseListener { // Implement MouseListener
         }
     }
 
-    // --- CÁC PHƯƠNG THỨC CỦA MouseListener ---
     @Override
-    public void mousePressed(MouseEvent e) {
-        int componentWidth = e.getComponent().getWidth();
-        if (e.getX() > componentWidth / 2) {
-            rightPressed = true;
-        } else {
-            leftPressed = true;
-        }
+    public void mouseMoved(MouseEvent e) {
+        this.x = e.getX();
     }
 
-    @Override
-    public void mouseReleased(MouseEvent e) {
-        leftPressed = false;
-        rightPressed = false;
-    }
-
-    // ===== PHẦN THÊM VÀO ĐỂ SỬA LỖI =====
-    @Override
-    public void mouseClicked(MouseEvent e) {}
-
-    @Override
-    public void mouseEntered(MouseEvent e) {}
-
-    @Override
-    public void mouseExited(MouseEvent e) {}
-    // =====================================
+    public void mouseDragged(MouseEvent e) {}
 }
