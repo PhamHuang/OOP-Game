@@ -1,31 +1,31 @@
 import java.awt.*;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-public class Paddle implements KeyListener {
+public class Paddle implements MouseListener { // Implement MouseListener
     public int x, y, width, height, speed;
     private boolean leftPressed = false;
     private boolean rightPressed = false;
     private Image paddleImage;
+
     public Paddle(int x, int y, int width, int height, int speed) {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
-        this.speed =speed;
+        this.speed = speed;
         try {
             paddleImage = ImageIO.read(getClass().getResource("/Paddle.png"));
         } catch (IOException e) {
-            System.err.println("Lỗi: Không tìm thấy file paddle.png trong thư mục src!");
             e.printStackTrace();
         }
     }
-    
+
     public void draw(Graphics g) {
-        if(paddleImage != null) {
-            g.drawImage(paddleImage, x, y, width, height , null);
+        if (paddleImage != null) {
+            g.drawImage(paddleImage, x, y, width, height, null);
         }
     }
 
@@ -33,36 +33,36 @@ public class Paddle implements KeyListener {
         if (leftPressed && x > 0) {
             x -= speed;
         }
-        if (rightPressed && x < 400 - width) {
+        if (rightPressed && x < 400 - width) { // Giả sử chiều rộng màn hình là 400
             x += speed;
         }
     }
-    
-    @Override
-    public void keyTyped(KeyEvent e) {
 
-    }
-
+    // --- CÁC PHƯƠNG THỨC CỦA MouseListener ---
     @Override
-    public void keyPressed(KeyEvent e) {
-        int key = e.getKeyCode();
-        if (key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT) {
+    public void mousePressed(MouseEvent e) {
+        int componentWidth = e.getComponent().getWidth();
+        if (e.getX() > componentWidth / 2) {
             rightPressed = true;
-        }
-        if (key == KeyEvent.VK_A || key == KeyEvent.VK_LEFT) {
+        } else {
             leftPressed = true;
         }
     }
 
     @Override
-    public void keyReleased(KeyEvent e) {
-        int key = e.getKeyCode();
-        if (key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT) {
-            rightPressed = false;
-        }
-        if (key == KeyEvent.VK_A || key == KeyEvent.VK_LEFT) {
-            leftPressed = false;
-        }
+    public void mouseReleased(MouseEvent e) {
+        leftPressed = false;
+        rightPressed = false;
     }
 
+    // ===== PHẦN THÊM VÀO ĐỂ SỬA LỖI =====
+    @Override
+    public void mouseClicked(MouseEvent e) {}
+
+    @Override
+    public void mouseEntered(MouseEvent e) {}
+
+    @Override
+    public void mouseExited(MouseEvent e) {}
+    // =====================================
 }
