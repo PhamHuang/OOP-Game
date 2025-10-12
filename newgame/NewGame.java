@@ -1,7 +1,6 @@
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Image;
-
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
@@ -14,12 +13,12 @@ public class NewGame extends JPanel  {
 
     public NewGame() {
          background = new ImageIcon("newgame.png").getImage();
-         paddle = new Paddle(200, 500, 110, 110, 8);
+         paddle = new Paddle(200, 540, 110, 110, 8);
          ball = new Ball(100, 100, 10, this, paddle);
          ball.start();
         requestFocusInWindow();
         setFocusable(true);
-        addKeyListener(this.paddle);
+        addMouseMotionListener(this.paddle);
 
     }
     
