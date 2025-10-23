@@ -1,0 +1,245 @@
+package Main;
+
+import Entities.Paddle;
+
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+
+public class UI {
+    Board board;
+    Graphics2D g2;
+
+    Font font1;
+    Font font2;
+    Font font3;
+
+    public int hoverIndex = 0;
+
+    BufferedImage titleScreen;
+    BufferedImage healthIMG;
+    BufferedImage newGameIMG;
+
+    public UI(Board board) {
+        this.board = board;
+        font1 = new Font("Arial", Font.ITALIC, 60);
+        font2 = new Font("Arial", Font.BOLD, 30);
+        font3 = new Font("Arial", Font.BOLD, 20);
+
+        loadImg();
+    }
+
+    public void draw(Graphics2D g2) {
+        this.g2 = g2;
+
+        switch(board.gameState) {
+            case MAINMENU:
+                drawMainMenu();
+                break;
+            case PLAYING:
+                drawBackGround();
+                drawPlayerHealth();
+                break;
+            case SETTINGS:
+                drawSettingMenu();
+                break;
+            case PAUSEMENU:
+                drawPauseMenu();
+                break;
+        }
+    }
+
+    private void drawPlayerHealth() {
+        for (int i = 1; i <= Paddle.maxHealth; i++) {
+            g2.drawImage(healthIMG, 50 * i, 50, 50, 50, null);
+        }
+    }
+
+    private void drawBackGround() {
+        g2.drawImage(newGameIMG, 0, 0, board.windowWidth, board.windowHeight, null);
+    }
+
+    private void drawMainMenu() {
+        //Background
+        g2.drawImage(titleScreen, 0, 0, board.windowWidth, board.windowHeight, null);
+
+        //Title
+        g2.setFont(font1);
+        String title = "ARKANOID";
+        int x = getCenterX(title);
+        int y = board.windowHeight - 400;
+
+        g2.setColor(Color.blue);
+        g2.drawString(title, x + 5, y + 5);
+        g2.setColor(Color.white);
+        g2.drawString(title, x, y);
+
+
+        //Menu's choices
+        g2.setFont(font2);
+        String[] texts = {"NEWGAME", "SETTINGS", "QUIT"};
+        int lineSpacing = 50;
+        int startY = y + 100;
+        for (int i = 0; i < texts.length; i++) {
+            String text = texts[i];
+            x = getCenterX(texts[0]);
+            y = startY + i * lineSpacing;
+
+            if (i == hoverIndex) {
+                g2.setColor(Color.YELLOW);
+            }
+            else {
+                g2.setColor(Color.WHITE);
+            }
+
+            for (int glow = 0; glow < 6; glow++) {
+                g2.drawString(text, x - glow / 2, y - glow / 2);
+                g2.drawString(text, x + glow / 2, y + glow / 2);
+            }
+            g2.drawString(text, x, y);
+        }
+    }
+
+    private void drawSettingMenu() {
+        //Sound setting
+        g2.setFont(font3);
+        String[] choices = {"Music", "Sound effect"};
+        int lineSpacing = 50;
+        int x = 70;
+        int startY = 200;
+        int y = 0;
+
+        for (int i = 0; i < choices.length; i++) {
+            String text = choices[i];
+            y = startY + i * lineSpacing;
+
+            if (i == hoverIndex) {
+                g2.setColor(Color.YELLOW);
+            } else {
+                g2.setColor(Color.WHITE);
+            }
+
+            g2.drawString(text, x, y);
+
+            int volumeWidth = 0;
+            if (i == 0) {
+                volumeWidth = 30 * board.music.volumeScale;
+            } else if (i == 1) {
+                volumeWidth = 30 * board.soundE.volumeScale;
+            }
+
+            if (i == hoverIndex) {
+                g2.setColor(Color.YELLOW);
+            } else {
+                g2.setColor(Color.WHITE);
+            }
+
+            g2.drawRect(220, y - 25, 150, 30);
+            g2.fillRect(220, y - 25, volumeWidth, 30);
+        }
+
+        //Back
+        String text = "Back";
+        y = board.windowHeight - 100;
+        if (hoverIndex == 2) {
+            g2.setColor(Color.YELLOW);
+        } else {
+            g2.setColor(Color.WHITE);
+        }
+        g2.drawString(text, x, y);
+
+        board.config.saveConfig();
+    }
+
+    private void drawPauseMenu() {
+        drawBackGround();
+        g2.setColor(Color.BLACK);
+        g2.fillRoundRect(75, 100, 250, 350, 35, 35);
+        g2.setColor(Color.WHITE);
+        g2.fillRoundRect(85, 110, 230, 330, 35, 35);
+
+        g2.setFont(font2);
+        g2.setColor(Color.BLACK);
+        String text = "Pause Game";
+        int x = getCenterX(text);
+        int y = 150;
+        g2.drawString(text, x, y);
+
+        g2.setFont(font3);
+        String[] choices = {"Music", "SE"};
+        int lineSpacing = 50;
+        x = 100;
+        int startY = 210;
+        y = 0;
+
+        for (int i = 0; i < choices.length; i++) {
+            String choice = choices[i];
+            y = startY + i * lineSpacing;
+
+            if (i == hoverIndex) {
+                g2.setColor(Color.YELLOW);
+            } else {
+                g2.setColor(Color.BLACK);
+            }
+
+            g2.drawString(choice, x, y);
+
+            int volumeWidth = 0;
+            if (i == 0) {
+                volumeWidth = 18 * board.music.volumeScale;
+            } else if (i == 1) {
+                volumeWidth = 18 * board.soundE.volumeScale;
+            }
+
+            if (i == hoverIndex) {
+                g2.setColor(Color.YELLOW);
+            } else {
+                g2.setColor(Color.BLACK);
+            }
+
+            g2.drawRect(200, y - 25, 90, 30);
+            g2.fillRect(200, y - 25, volumeWidth, 30);
+        }
+
+        g2.setFont(font3);
+        text = "End game";
+        x = 100;
+        y = 350;
+        if (hoverIndex == 2) {
+            g2.setColor(Color.YELLOW);
+        } else {
+            g2.setColor(Color.BLACK);
+        }
+        g2.drawString(text, x, y);
+
+        g2.setFont(font3);
+        text = "Back to game";
+        x = getCenterX(text);
+        y = 410;
+        if (hoverIndex == 3) {
+            g2.setColor(Color.YELLOW);
+        } else {
+            g2.setColor(Color.BLACK);
+        }
+        g2.drawString(text, x, y);
+
+        board.config.saveConfig();
+    }
+
+    private int getCenterX(String text) {
+        int length = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+        int x = board.windowWidth / 2 - length / 2;
+        return x;
+    }
+
+    private void loadImg() {
+        try {
+            healthIMG = ImageIO.read(getClass().getResource("/rsc/images/Ball.png"));
+            newGameIMG = ImageIO.read(getClass().getResource("/rsc/images/newgame.png"));
+            titleScreen = ImageIO.read(getClass().getResource("/rsc/images/TitleScreen.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
