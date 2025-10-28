@@ -3,8 +3,9 @@ package Entities;
 import Main.Board;
 
 import java.awt.*;
+import java.awt.geom.Ellipse2D;
 
-public class Ball extends Entity {
+public class Ball {
     public int x, y, diameter;
     public int speedX = 5, speedY = -5;
     Board board;
@@ -22,7 +23,6 @@ public class Ball extends Entity {
         y = 530;
     }
 
-    @Override
     public void update() {
         x += speedX;
         y += speedY;
@@ -35,8 +35,9 @@ public class Ball extends Entity {
         }
 
         checkCollisionWithPaddle();
+        checkCollisionWithBricks();
 
-        if (y > 700) {
+        if (y > board.windowHeight +100) {
             paddle.health --;
             System.out.println(paddle.health);
             x = board.windowWidth / 2 - diameter / 2;
@@ -71,7 +72,22 @@ public class Ball extends Entity {
         }
 
     }
-    @Override
+
+    public void checkCollisionWithBricks() {
+        for(Brick b : board.bricks) {
+            if(!b.destroyed && getBounds().intersects(b.getBounds())) {
+                b.hit();
+                speedY *= -1;
+                board.playSE(2);
+                break;
+            }
+        }
+    }
+
+    private Rectangle getBounds() {
+        return new Rectangle(x, y, diameter, diameter);
+    }
+
     public void draw(Graphics2D g2) {
         g2.setColor(Color.white);
         g2.fillOval(x, y, diameter, diameter);
