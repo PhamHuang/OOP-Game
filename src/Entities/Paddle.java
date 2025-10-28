@@ -8,7 +8,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 public class Paddle extends Entity {
-    public int width, height, speed;
+    public int x, y, width, height, speed;
     public static int health;
     public static int maxHealth = 3;
     public static boolean moveLeft = false;
@@ -30,10 +30,10 @@ public class Paddle extends Entity {
     }
 
     public void setDefaultValue() {
-        x = board.windowWidth/2 - width/2;
-        y = 540;
-        width = 110;
-        height = 110;
+        width = 100;
+        height = 80;
+        x = board.windowWidth / 2 - width / 2;
+        y = board.windowHeight - 60;
         speed = 8;
 
         maxHealth = 3;
@@ -54,4 +54,6 @@ public class Paddle extends Entity {
     public void draw(Graphics2D g2) {
         g2.drawImage(paddleIMG, x, y, width, height, null);
     }
+
+    
 }
