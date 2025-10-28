@@ -175,6 +175,15 @@ public class KeyHandler implements KeyListener {
 
     @Override
     public void keyReleased(KeyEvent e) {
-
+        switch (board.gameState) {
+            case PLAYING:
+                if(e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT) {
+                    Paddle.moveLeft = false;
+                } 
+                if(e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT) {
+                    Paddle.moveRight = false;
+                }
+                break;
+        }
     }
 }
