@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class Paddle extends Entity {
     public int x, y, width, height, speed;
-    public static int health;
+    public int health, lhealth;
     public static int maxHealth = 3;
     public static boolean moveLeft = false;
     public static boolean moveRight = false;
@@ -42,12 +42,14 @@ public class Paddle extends Entity {
 
     @Override
     public void update() {
+
         if (moveLeft && x > 0) {
             x -= speed;
         }
         if (moveRight && x < board.windowWidth - width) {
             x += speed;
         }
+
     }
 
     @Override

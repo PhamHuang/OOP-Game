@@ -35,19 +35,39 @@ public class Ball extends Entity {
         }
 
         checkCollisionWithPaddle();
+
+        if (y > 700) {
+            paddle.health --;
+            System.out.println(paddle.health);
+            x = board.windowWidth / 2 - diameter / 2;
+            y = 530;
+            speedX = 0;
+            speedY = -5;
+        }
         
     }
     
     public void checkCollisionWithPaddle() {
-         Rectangle ballRect = new Rectangle(x,y,diameter,diameter);
-        Rectangle paddleRect = new Rectangle(paddle.x, paddle.y , paddle.width +27, paddle.height-60);
+        Rectangle ballRect = new Rectangle(x,y,diameter,diameter);
+        Rectangle paddleRect = new Rectangle(paddle.x, paddle.y + 18 , paddle.width - 4, paddle.height-60);
         if(ballRect.intersects(paddleRect)) {
             int paddleCenter = paddle.x + paddle.width /2;
             int ballCenter = x + diameter / 2;
             int diff = ballCenter - paddleCenter;
+            /*
+            System.out.println("Paddle top: " + paddleRect.y);
+            System.out.println("Ball bot: " + ballRect.y);
+            */
+            if (ballRect.y <= 550) {
+                speedY = -Math.abs(speedY);
+                speedX = diff / 10;
+                //System.out.println("top");
+            } else {
+                speedX *= -1;
+                //speedX += paddle.speed ;
+                //System.out.println("bottom");
+            }
 
-            speedY = -Math.abs(speedY);
-            speedX = diff / 10;
         }
 
     }
