@@ -1,5 +1,6 @@
 package Main;
-
+import Entities.Ball;
+import Entities.Paddle;
 import Inputs.KeyHandler;
 
 import javax.swing.*;
@@ -21,6 +22,9 @@ public class Board extends JPanel implements ActionListener {
     public Sound music;
     public Sound soundE;
 
+    public Paddle paddle;
+    public Ball ball;
+
     public Board() {
         setPreferredSize(new Dimension(windowWidth, windowHeight));
         setBackground(Color.BLACK);
@@ -32,20 +36,25 @@ public class Board extends JPanel implements ActionListener {
         soundE = new Sound();
         music = new Sound();
 
-        addKeyListener(keyHD);
-        setFocusable(true);
+        this.addKeyListener(keyHD);
+        this.setFocusable(true);
+     
+        paddle = new Paddle(this);
+        ball = new Ball(this);
 
         startGame();
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        update();
-        repaint();
+        if(gameState == GameStates.PLAYING) {
+            paddle.update();
+            ball.update();
+            repaint();
+        }
+    repaint();
     }
 
-    public void update() {
-    }
 
     public void startGame() {
         timer = new Timer(16, this);
@@ -55,13 +64,18 @@ public class Board extends JPanel implements ActionListener {
         gameState = GameStates.MAINMENU;
         playMusic(1);
     }
-
+    
+    @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g.create();
 
         ui.draw(g2d);
-
+        
+        if(gameState == GameStates.PLAYING) {
+            paddle.draw(g2d);
+            ball.draw(g2d);
+        }
         g2d.dispose();
     }
 
