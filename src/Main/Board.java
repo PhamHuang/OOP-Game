@@ -2,11 +2,12 @@ package Main;
 import Entities.Ball;
 import Entities.Paddle;
 import Inputs.KeyHandler;
-
+import Entities.Brick;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 
 public class Board extends JPanel implements ActionListener {
@@ -24,6 +25,7 @@ public class Board extends JPanel implements ActionListener {
 
     public Paddle paddle;
     public Ball ball;
+    public ArrayList<Brick> bricks;
 
     public Board() {
         setPreferredSize(new Dimension(windowWidth, windowHeight));
@@ -41,6 +43,7 @@ public class Board extends JPanel implements ActionListener {
      
         paddle = new Paddle(this);
         ball = new Ball(this);
+        initBricks();
 
         startGame();
     }
@@ -53,6 +56,25 @@ public class Board extends JPanel implements ActionListener {
             repaint();
         }
     repaint();
+    }
+
+    private void initBricks() {
+        bricks = new ArrayList<>();
+        
+        int rows = 5;
+        int cols = 8;
+        int brickWidth = 45;
+        int brickHeight = 20;
+
+        for(int i = 0; i < rows; i++) {
+            for(int j = 0; j < cols; j++) {
+                int x = j * (brickWidth + 5) +10;
+                int y = i * (brickHeight + 5) + 50;
+
+                Brick b = new Brick(x, y, brickWidth, brickHeight, 3);
+                bricks.add(b);
+            }
+        }
     }
 
 
@@ -75,6 +97,9 @@ public class Board extends JPanel implements ActionListener {
         if(gameState == GameStates.PLAYING) {
             paddle.draw(g2d);
             ball.draw(g2d);
+            for(Brick b : bricks) {
+                b.draw(g2d);
+            }
         }
         g2d.dispose();
     }
