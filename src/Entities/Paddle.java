@@ -46,6 +46,9 @@ public class Paddle extends Entity {
 
         if (health <= 0) {
             board.gameState = GameStates.MAINMENU;
+            health = maxHealth;
+            board.stopMusic();
+            board.playMusic(1);
         }
 
         if (moveLeft && x > 0) {
