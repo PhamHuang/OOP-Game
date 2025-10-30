@@ -54,7 +54,6 @@ public class Board extends JPanel implements ActionListener {
         if(gameState == GameStates.PLAYING) {
             paddle.update();
             ball.update();
-            repaint();
 
 
 

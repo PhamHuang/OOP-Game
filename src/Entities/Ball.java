@@ -86,7 +86,7 @@ public class Ball {
             if(!b.destroyed && getBounds().intersects(b.getBounds())) {
                 b.hit();
                 speedY *= -1;
-                board.playSE(2);
+                board.playSE(0);
                 break;
             }
         }
