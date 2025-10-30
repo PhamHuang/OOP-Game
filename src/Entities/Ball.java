@@ -6,14 +6,16 @@ import java.awt.*;
 import java.awt.geom.Ellipse2D;
 
 public class Ball {
-    public int x, y, diameter;
+    public int x, y, diameter, count = 0;
     public int speedX = 5, speedY = -5;
     Board board;
     Paddle paddle;
+    Brick brick;
 
     public Ball(Board board) {
         this.board = board;
         this.paddle = board.paddle;
+        count ++;
         setDefaultValue();
     }
 
@@ -38,18 +40,22 @@ public class Ball {
         checkCollisionWithBricks();
 
         if (y > board.windowHeight +100) {
-            paddle.health --;
-            System.out.println(paddle.health);
-            x = board.windowWidth / 2 - diameter / 2;
-            y = 530;
-            speedX = 0;
-            speedY = -5;
+
+            {
+                paddle.health--;
+                System.out.println(paddle.health);
+                x = board.windowWidth / 2 - diameter / 2;
+                y = 530;
+                speedX = 0;
+                speedY = -5;
+            }
         }
-        
+
     }
-    
+
     public void checkCollisionWithPaddle() {
         Rectangle ballRect = new Rectangle(x,y,diameter,diameter);
+        //Rectangle brickRect = new Rectangle(brick.x, brick.y,diameter,diameter);
         Rectangle paddleRect = new Rectangle(paddle.x, paddle.y + 18 , paddle.width - 4, paddle.height-60);
         if(ballRect.intersects(paddleRect)) {
             int paddleCenter = paddle.x + paddle.width /2;
@@ -74,6 +80,8 @@ public class Ball {
     }
 
     public void checkCollisionWithBricks() {
+
+
         for(Brick b : board.bricks) {
             if(!b.destroyed && getBounds().intersects(b.getBounds())) {
                 b.hit();

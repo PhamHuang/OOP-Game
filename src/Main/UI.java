@@ -51,7 +51,7 @@ public class UI {
     }
 
     private void drawPlayerHealth() {
-        for (int i = 1; i <= Paddle.maxHealth; i++) {
+        for (int i = 1; i <= Paddle.health; i++) {
             g2.drawImage(healthIMG, 50 * i, 50, 50, 50, null);
         }
     }
