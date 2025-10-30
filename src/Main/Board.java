@@ -45,7 +45,6 @@ public class Board extends JPanel implements ActionListener {
         paddle = new Paddle(this);
         ball = new Ball(this);
         initBricks();
-
         startGame();
     }
 

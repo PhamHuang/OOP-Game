@@ -14,18 +14,23 @@ public class UI {
     Font font1;
     Font font2;
     Font font3;
+    Font font4;
+    Font font5;
 
     public int hoverIndex = 0;
 
     BufferedImage titleScreen;
     BufferedImage healthIMG;
     BufferedImage newGameIMG;
+    BufferedImage gameOverIMG;
 
     public UI(Board board) {
         this.board = board;
-        font1 = new Font("Arial", Font.ITALIC, 60);
+        font1 = new Font(".VnCooper", Font.ITALIC, 58);
         font2 = new Font("Arial", Font.BOLD, 30);
         font3 = new Font("Arial", Font.BOLD, 20);
+        font4 = new Font("Impact", Font.BOLD, 60);
+        font5 = new Font("VNI-Cooper", Font.BOLD, 28);
 
         loadImg();
     }
@@ -38,7 +43,7 @@ public class UI {
                 drawMainMenu();
                 break;
             case PLAYING:
-                drawBackGround();
+                drawBackGround(newGameIMG);
                 drawPlayerHealth();
                 break;
             case SETTINGS:
@@ -47,6 +52,41 @@ public class UI {
             case PAUSEMENU:
                 drawPauseMenu();
                 break;
+            case GAMEOVER:
+                drawGameOver();
+                break;
+        }
+    }
+
+    private void drawGameOver() {
+        //Background
+        drawBackGround(gameOverIMG);
+
+        //GAME OVER
+        g2.setFont(font4);
+        String title = "GAME OVER";
+        int x = getCenterX(title);
+        int y = board.windowHeight - 400;
+
+        g2.setColor(Color.red);
+        g2.drawString(title, x, y);
+
+        //Retry and Quit
+        g2.setFont(font5);
+        String[] texts = {"Retry", "Quit"};
+        int lineSpacing = 50;
+        int startY = y + 100;
+        for (int i = 0; i < texts.length; i++) {
+            String text = texts[i];
+            x = getCenterX(texts[0]);
+            y = startY + i * lineSpacing;
+
+            if (i == hoverIndex) {
+                g2.setColor(Color.YELLOW);
+            } else {
+                g2.setColor(Color.WHITE);
+            }
+            g2.drawString(text, x, y);
         }
     }
 
@@ -56,13 +96,13 @@ public class UI {
         }
     }
 
-    private void drawBackGround() {
-        g2.drawImage(newGameIMG, 0, 0, board.windowWidth, board.windowHeight, null);
+    private void drawBackGround(BufferedImage image) {
+        g2.drawImage(image, 0, 0, board.windowWidth, board.windowHeight, null);
     }
 
     private void drawMainMenu() {
         //Background
-        g2.drawImage(titleScreen, 0, 0, board.windowWidth, board.windowHeight, null);
+        drawBackGround(titleScreen);
 
         //Title
         g2.setFont(font1);
@@ -70,6 +110,8 @@ public class UI {
         int x = getCenterX(title);
         int y = board.windowHeight - 400;
 
+        g2.setColor(Color.red);
+        g2.drawString(title, x + 10, y + 10);
         g2.setColor(Color.blue);
         g2.drawString(title, x + 5, y + 5);
         g2.setColor(Color.white);
@@ -102,6 +144,9 @@ public class UI {
     }
 
     private void drawSettingMenu() {
+        //background
+        drawBackGround(titleScreen);
+
         //Sound setting
         g2.setFont(font3);
         String[] choices = {"Music", "Sound effect"};
@@ -153,7 +198,7 @@ public class UI {
     }
 
     private void drawPauseMenu() {
-        drawBackGround();
+        drawBackGround(newGameIMG);
         g2.setColor(Color.BLACK);
         g2.fillRoundRect(75, 100, 250, 350, 35, 35);
         g2.setColor(Color.WHITE);
@@ -238,6 +283,7 @@ public class UI {
             healthIMG = ImageIO.read(getClass().getResource("/rsc/images/Ball.png"));
             newGameIMG = ImageIO.read(getClass().getResource("/rsc/images/newgame.png"));
             titleScreen = ImageIO.read(getClass().getResource("/rsc/images/TitleScreen.png"));
+            gameOverIMG = ImageIO.read(getClass().getResource("/rsc/images/GameOver.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }

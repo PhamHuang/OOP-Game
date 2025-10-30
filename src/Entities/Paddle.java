@@ -45,7 +45,7 @@ public class Paddle extends Entity {
     public void update() {
 
         if (health <= 0) {
-            board.gameState = GameStates.MAINMENU;
+            board.gameState = GameStates.GAMEOVER;
             health = maxHealth;
             board.stopMusic();
             board.playMusic(1);
