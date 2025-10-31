@@ -23,6 +23,20 @@ public class UI {
     BufferedImage healthIMG;
     BufferedImage newGameIMG;
     BufferedImage gameOverIMG;
+    BufferedImage settingIMG;
+
+    BufferedImage normalBrick;
+    BufferedImage multiBrick;
+    BufferedImage unbrBrick;
+    BufferedImage[] brickType;
+
+    BufferedImage plusHealth;
+    BufferedImage extendPaddle;
+    BufferedImage shrinkPaddle;
+    BufferedImage stickyPaddle;
+    BufferedImage plusBall;
+    BufferedImage[] powerUpType;
+
 
     public UI(Board board) {
         this.board = board;
@@ -33,11 +47,13 @@ public class UI {
         font5 = new Font("VNI-Cooper", Font.BOLD, 28);
 
         loadImg();
+        brickType = new BufferedImage[]{normalBrick, multiBrick, unbrBrick};
+        powerUpType = new BufferedImage[]{extendPaddle, plusBall, stickyPaddle, plusHealth, shrinkPaddle};
     }
 
     public void draw(Graphics2D g2) {
         this.g2 = g2;
-
+        
         switch(board.gameState) {
             case MAINMENU:
                 drawMainMenu();
@@ -49,12 +65,54 @@ public class UI {
             case SETTINGS:
                 drawSettingMenu();
                 break;
+            case GUIDE:
+                drawGuide();
+                break;
             case PAUSEMENU:
                 drawPauseMenu();
                 break;
             case GAMEOVER:
                 drawGameOver();
                 break;
+        }
+    }
+
+    private void drawGuide() {
+        //background
+        drawBackGround(settingIMG);
+
+        //Sound setting
+        g2.setFont(font3);
+        String[] choices = {"Control: WASD or Arrow keys ",
+                "Power-up: ", "+) Extend paddle", "+) Extra ball", "+) Stick ball", "+) Extra health", "+) Shrink paddle",
+                "Brick type:", "+) Normal brick", "+) Multi-health brick", "+) Unbreakable brick"};
+        int lineSpacing = 50;
+        int x = 50;
+        int startY = 50;
+        int y = 0;
+
+        for (int i = 0; i < choices.length; i++) {
+            String text = choices[i];
+            y = startY + i * lineSpacing;
+
+            g2.setColor(Color.WHITE);
+
+            g2.drawString(text, x, y);
+        }
+
+        x = 280;
+        startY = 107;
+        for (int i = 0; i < powerUpType.length; i++) {
+            y = startY + i * lineSpacing;
+
+            g2.drawImage(powerUpType[i], x, y, 70, 70, null);
+        }
+
+        startY = 412;
+        for (int i = 0; i < brickType.length; i++) {
+            y = startY + i * lineSpacing;
+
+            g2.drawImage(brickType[i], x, y, 80, 80, null);
         }
     }
 
@@ -92,7 +150,7 @@ public class UI {
 
     private void drawPlayerHealth() {
         for (int i = 1; i <= Paddle.health; i++) {
-            g2.drawImage(healthIMG, 50 * i, 50, 50, 50, null);
+            g2.drawImage(healthIMG, 25 * i, 20, 30, 30, null);
         }
     }
 
@@ -120,7 +178,7 @@ public class UI {
 
         //Menu's choices
         g2.setFont(font2);
-        String[] texts = {"NEWGAME", "SETTINGS", "QUIT"};
+        String[] texts = {"NEWGAME", "SETTINGS", "GUIDE", "QUIT"};
         int lineSpacing = 50;
         int startY = y + 100;
         for (int i = 0; i < texts.length; i++) {
@@ -145,7 +203,7 @@ public class UI {
 
     private void drawSettingMenu() {
         //background
-        drawBackGround(titleScreen);
+        drawBackGround(settingIMG);
 
         //Sound setting
         g2.setFont(font3);
@@ -198,15 +256,17 @@ public class UI {
     }
 
     private void drawPauseMenu() {
-        drawBackGround(newGameIMG);
-        g2.setColor(Color.BLACK);
+        drawBackGround(settingIMG);
+        g2.setColor(Color.RED);
+        g2.fillRoundRect(75, 100, 260, 360, 35, 35);
+        g2.setColor(Color.BLUE);
         g2.fillRoundRect(75, 100, 250, 350, 35, 35);
-        g2.setColor(Color.WHITE);
+        g2.setColor(Color.BLACK);
         g2.fillRoundRect(85, 110, 230, 330, 35, 35);
 
         g2.setFont(font2);
-        g2.setColor(Color.BLACK);
-        String text = "Pause Game";
+        g2.setColor(Color.WHITE);
+        String text = "PAUSE GAME";
         int x = getCenterX(text);
         int y = 150;
         g2.drawString(text, x, y);
@@ -223,9 +283,9 @@ public class UI {
             y = startY + i * lineSpacing;
 
             if (i == hoverIndex) {
-                g2.setColor(Color.YELLOW);
+                g2.setColor(Color.CYAN);
             } else {
-                g2.setColor(Color.BLACK);
+                g2.setColor(Color.WHITE);
             }
 
             g2.drawString(choice, x, y);
@@ -238,9 +298,9 @@ public class UI {
             }
 
             if (i == hoverIndex) {
-                g2.setColor(Color.YELLOW);
+                g2.setColor(Color.CYAN);
             } else {
-                g2.setColor(Color.BLACK);
+                g2.setColor(Color.WHITE);
             }
 
             g2.drawRect(200, y - 25, 90, 30);
@@ -252,9 +312,9 @@ public class UI {
         x = 100;
         y = 350;
         if (hoverIndex == 2) {
-            g2.setColor(Color.YELLOW);
+            g2.setColor(Color.CYAN);
         } else {
-            g2.setColor(Color.BLACK);
+            g2.setColor(Color.WHITE);
         }
         g2.drawString(text, x, y);
 
@@ -263,9 +323,9 @@ public class UI {
         x = getCenterX(text);
         y = 410;
         if (hoverIndex == 3) {
-            g2.setColor(Color.YELLOW);
+            g2.setColor(Color.CYAN);
         } else {
-            g2.setColor(Color.BLACK);
+            g2.setColor(Color.WHITE);
         }
         g2.drawString(text, x, y);
 
@@ -280,10 +340,19 @@ public class UI {
 
     private void loadImg() {
         try {
-            healthIMG = ImageIO.read(getClass().getResource("/rsc/images/Ball.png"));
+            healthIMG = ImageIO.read(getClass().getResource("/rsc/images/Health.png"));
             newGameIMG = ImageIO.read(getClass().getResource("/rsc/images/newgame.png"));
             titleScreen = ImageIO.read(getClass().getResource("/rsc/images/TitleScreen.png"));
             gameOverIMG = ImageIO.read(getClass().getResource("/rsc/images/GameOver.png"));
+            settingIMG = ImageIO.read(getClass().getResource("/rsc/images/Setting.png"));
+            normalBrick = ImageIO.read(getClass().getResource("/rsc/images/brick2.png"));
+            multiBrick = ImageIO.read(getClass().getResource("/rsc/images/brick1.png"));
+            unbrBrick = ImageIO.read(getClass().getResource("/rsc/images/brick5.png"));
+            extendPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Ball.png"));
+            plusHealth = ImageIO.read(getClass().getResource("/rsc/images/PU-Health.png"));
+            plusBall = ImageIO.read(getClass().getResource("/rsc/images/PU-Ball.png"));
+            shrinkPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Shrink.png"));
+            stickyPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Stick.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }

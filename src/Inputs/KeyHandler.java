@@ -27,13 +27,13 @@ public class KeyHandler implements KeyListener {
                     board.ui.hoverIndex--;
                     board.playSE(0);
                     if (board.ui.hoverIndex < 0) {
-                        board.ui.hoverIndex = 2;
+                        board.ui.hoverIndex = 3;
                     }
                 }
                 if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) {
                     board.ui.hoverIndex++;
                     board.playSE(0);
-                    if (board.ui.hoverIndex > 2) {
+                    if (board.ui.hoverIndex > 3) {
                         board.ui.hoverIndex = 0;
                     }
                 }
@@ -49,6 +49,10 @@ public class KeyHandler implements KeyListener {
                             board.stopMusic();
                             break;
                         case 2:
+                            board.gameState = GameStates.GUIDE;
+                            board.stopMusic();
+                            break;
+                        case 3:
                             System.exit(0);
                             break;
                     }
@@ -200,6 +204,12 @@ public class KeyHandler implements KeyListener {
                     }
                     board.playSE(0);
                     board.ui.hoverIndex = 0;
+                }
+                break;
+            case GUIDE:
+                if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+                    board.gameState = GameStates.MAINMENU;
+                    board.playMusic(1);
                 }
                 break;
         }
