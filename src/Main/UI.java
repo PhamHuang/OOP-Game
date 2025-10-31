@@ -175,7 +175,6 @@ public class UI {
         g2.setColor(Color.white);
         g2.drawString(title, x, y);
 
-
         //Menu's choices
         g2.setFont(font2);
         String[] texts = {"NEWGAME", "SETTINGS", "GUIDE", "QUIT"};
@@ -348,7 +347,7 @@ public class UI {
             normalBrick = ImageIO.read(getClass().getResource("/rsc/images/brick2.png"));
             multiBrick = ImageIO.read(getClass().getResource("/rsc/images/brick1.png"));
             unbrBrick = ImageIO.read(getClass().getResource("/rsc/images/brick5.png"));
-            extendPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Ball.png"));
+            extendPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Extend.png"));
             plusHealth = ImageIO.read(getClass().getResource("/rsc/images/PU-Health.png"));
             plusBall = ImageIO.read(getClass().getResource("/rsc/images/PU-Ball.png"));
             shrinkPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Shrink.png"));

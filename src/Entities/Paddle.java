@@ -11,7 +11,7 @@ import java.io.IOException;
 public class Paddle extends Entity {
     public int x, y, width, height, speed;
     public static int health, lhealth;
-    public static int maxHealth = 3;
+    public static int maxHealth;
     public static boolean moveLeft = false;
     public static boolean moveRight = false;
 
@@ -48,7 +48,7 @@ public class Paddle extends Entity {
             board.gameState = GameStates.GAMEOVER;
             health = maxHealth;
             board.stopMusic();
-            board.playMusic(1);
+            board.playSE(3);
         }
 
         if (moveLeft && x > 0) {
