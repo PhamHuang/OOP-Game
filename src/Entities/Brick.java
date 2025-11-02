@@ -10,6 +10,7 @@ public class Brick {
     public int x, y, width, height;
     public boolean destroyed = false;
     public int health, maxHealth;
+    public static int destroyedCount = 0;
 
     private BufferedImage imageBlue, imageYellow , imageRed;
 
@@ -18,8 +19,7 @@ public class Brick {
         this.y = y;
         this.width = width;
         this.height = height;
-        Random rand = new Random();
-        this.health = rand.nextInt(3) + 1;
+        this.health = health;
         this.maxHealth = this.health;
 
         try {
@@ -49,6 +49,7 @@ public class Brick {
         health--;
         if(health == 0 || health == -1) {
             destroyed = true;
+            destroyedCount ++;
         }
 
         if(health <= -2) {

@@ -27,7 +27,8 @@ public class UI {
 
     BufferedImage normalBrick1;
     BufferedImage normalBrick2;
-    BufferedImage multiBrick;
+    BufferedImage multiBrick1;
+    BufferedImage multiBrick2;
     BufferedImage unbrBrick;
     BufferedImage[] brickType;
 
@@ -48,13 +49,13 @@ public class UI {
         font5 = new Font("VNI-Cooper", Font.BOLD, 28);
 
         loadImg();
-        brickType = new BufferedImage[]{normalBrick1, normalBrick2, multiBrick, unbrBrick};
+        brickType = new BufferedImage[]{normalBrick1, normalBrick2, multiBrick1, multiBrick2, unbrBrick};
         powerUpType = new BufferedImage[]{extendPaddle, plusBall, stickyPaddle, plusHealth, shrinkPaddle};
     }
 
     public void draw(Graphics2D g2) {
         this.g2 = g2;
-        
+
         switch(board.gameState) {
             case MAINMENU:
                 drawMainMenu();
@@ -114,8 +115,9 @@ public class UI {
         g2.drawImage(brickType[1], x + 80, y, 80, 80, null);
         y = 460;
         g2.drawImage(brickType[2], x, y, 80, 80, null );
+        g2.drawImage(brickType[3], x + 80, y, 80, 80, null );
         y = 510;
-        g2.drawImage(brickType[3], x, y, 80, 80, null );
+        g2.drawImage(brickType[4], x, y, 80, 80, null );
     }
 
     private void drawGameOver() {
@@ -347,8 +349,9 @@ public class UI {
             gameOverIMG = ImageIO.read(getClass().getResource("/rsc/images/GameOver.png"));
             settingIMG = ImageIO.read(getClass().getResource("/rsc/images/Setting.png"));
             normalBrick1 = ImageIO.read(getClass().getResource("/rsc/images/brick2.png"));
-            normalBrick2 = ImageIO.read(getClass().getResource("/rsc/images/brick4.png"));
-            multiBrick = ImageIO.read(getClass().getResource("/rsc/images/brick1.png"));
+            normalBrick2 = ImageIO.read(getClass().getResource("/rsc/images/brick3.png"));
+            multiBrick1 = ImageIO.read(getClass().getResource("/rsc/images/brick1.png"));
+            multiBrick2 = ImageIO.read(getClass().getResource("/rsc/images/brick4.png"));
             unbrBrick = ImageIO.read(getClass().getResource("/rsc/images/brick5.png"));
             extendPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Extend.png"));
             plusHealth = ImageIO.read(getClass().getResource("/rsc/images/PU-Health.png"));
