@@ -11,6 +11,8 @@ public class LevelManager {
 
     private final int maxLevel;
 
+    private int lastLoadedLevel = -1;
+
     public LevelManager(Board board) {
         this.board = board;
         this.levels = new Level[3];
@@ -60,31 +62,35 @@ public class LevelManager {
             }
         }
 
+        int current = currentLevelIndex + 1;
+        if (current != lastLoadedLevel) {
+            board.ui.showLevelPopup();
+            lastLoadedLevel = current;
+        }
+
         // Reset ball & paddle
         board.ball.setDefaultValue();
         board.paddle.setDefaultValue();
     }
 
+    public int getCurrentLevelNumber() {
+        return currentLevelIndex + 1;
+    }
+
+    // Sửa method nextLevel() để gọi popup
     public void nextLevel() {
         currentLevelIndex++;
         if (currentLevelIndex >= maxLevel) {
-            board.gameState = GameStates.MAINMENU; // hoặc WINNING nếu có
+            board.gameState = GameStates.MAINMENU;
         } else {
-            loadCurrentLevel();
+            loadCurrentLevel(); // Sẽ tự gọi showLevelPopup nếu level thay đổi
         }
     }
 
     public void reset() {
         currentLevelIndex = 0;
-        loadCurrentLevel();
-    }
-
-    public int getCurrentLevel() {
-        return currentLevelIndex + 1;
-    }
-
-    public int getMaxLevel() {
-        return maxLevel;
+        lastLoadedLevel = -1; // Reset để hiện popup Level 1
+        loadCurrentLevel();   // Sẽ hiện popup Level 1
     }
 
     public boolean isLastLevel() {

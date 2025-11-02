@@ -38,6 +38,9 @@ public class UI {
     BufferedImage plusBall;
     BufferedImage[] powerUpType;
 
+    private long levelTransitionTime = 0;
+    private boolean showLevelPopup = false;
+
 
     public UI(Board board) {
         this.board = board;
@@ -62,6 +65,8 @@ public class UI {
             case PLAYING:
                 drawBackGround(newGameIMG);
                 drawPlayerHealth();
+                drawLevel();         // ← Level nhỏ góc
+                drawLevelPopup(g2);  // ← Popup khi chuyển level
                 break;
             case SETTINGS:
                 drawSettingMenu();
@@ -331,6 +336,71 @@ public class UI {
         g2.drawString(text, x, y);
 
         board.config.saveConfig();
+    }
+
+    public void showLevelPopup() {
+        showLevelPopup = true;
+        levelTransitionTime = System.currentTimeMillis();
+    }
+
+    private void drawLevelPopup(Graphics2D g2) {
+        if (!showLevelPopup) return;
+
+        long elapsed = System.currentTimeMillis() - levelTransitionTime;
+        if (elapsed > 2000) { // Hiển thị 2 giây
+            showLevelPopup = false;
+            return;
+        }
+
+        // Nền mờ
+        g2.setColor(new Color(0, 0, 0, 160));
+        g2.fillRoundRect(80, 180, 240, 140, 30, 30);
+
+        // Viền sáng
+        g2.setColor(new Color(255, 255, 255, 200));
+        g2.setStroke(new BasicStroke(3));
+        g2.drawRoundRect(80, 180, 240, 140, 30, 30);
+
+        // Text "LEVEL X"
+        g2.setFont(font4); // Font lớn 60pt
+        String text = "LEVEL " + board.levelManager.getCurrentLevelNumber();
+        int x = getCenterX(text);
+        int y = 260;
+
+        // Hiệu ứng glow + pulse
+        float alpha = 1.0f - (elapsed / 2000.0f); // Mờ dần
+        int pulseSize = (int) (40 * (1 + Math.sin(elapsed * 0.01) * 0.3));
+
+        // Glow nhiều lớp
+        for (int i = 5; i >= 0; i--) {
+            float a = alpha * (1.0f - i * 0.15f);
+            g2.setColor(new Color(255, 255, 0, (int)(a * 255)));
+            g2.drawString(text, x - i, y - i);
+        }
+
+        // Text chính
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y);
+
+        // Hiệu ứng pulse tròn
+        g2.setColor(new Color(255, 255, 0, (int)(alpha * 100)));
+        g2.fillOval(x + 60, y + 20, pulseSize, pulseSize);
+    }
+
+    // Method: Hiển thị Level nhỏ góc trên
+    private void drawLevel() {
+        g2.setFont(font3);
+        String text = "Level " + board.levelManager.getCurrentLevelNumber();
+        int x = 22;
+        int y = 55;
+
+        // Shadow
+        g2.setColor(new Color(0, 0, 0, 120));
+        g2.drawString(text, x + 1, y + 1);
+
+        // Text sáng
+        g2.setColor(Color.CYAN);
+        g2.drawString(text, x, y);
     }
 
     private int getCenterX(String text) {
