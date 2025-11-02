@@ -95,7 +95,9 @@ public class Ball {
 
                 b.hit();
                 board.playSE(4);
-                board.brickCount--;
+                if (b.destroyed) {
+                    board.brickCount--;
+                }
                 break;
             }
         }

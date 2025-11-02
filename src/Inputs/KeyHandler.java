@@ -40,9 +40,7 @@ public class KeyHandler implements KeyListener {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
                     switch(board.ui.hoverIndex) {
                         case 0:
-                            board.gameState = GameStates.PLAYING;
-                            board.stopMusic();
-                            board.playMusic(2);
+                            board.resetGame();
                             break;
                         case 1:
                             board.gameState = GameStates.SETTINGS;
@@ -192,9 +190,7 @@ public class KeyHandler implements KeyListener {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
                     switch(board.ui.hoverIndex) {
                         case 0:
-                            board.gameState = GameStates.PLAYING;
-                            board.stopMusic();
-                            board.playMusic(2);
+                            board.resetGame();
                             break;
                         case 1:
                             board.gameState = GameStates.MAINMENU;

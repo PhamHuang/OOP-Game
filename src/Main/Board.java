@@ -37,11 +37,11 @@ public class Board extends JPanel implements ActionListener {
                     0, 0, 0, 2, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0},
 
-                    {2, 0, 0, 1, 0, 0, 0, 0,
-                    1, 1, 1, 0, 1, 1, 1, 1,
+                    {0, 0, 0, 2, 0, 0, 0, 0,
+                    0, 0, 0, 0, 0, 0, 0, 0,
                     0, 0, 0, 0, 1, 0, 1, 0},
 
-                    {0, 0, 1, 0, 0, 0, 0, 0,
+                    {0, 0, 2, 0, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0}
 
@@ -93,6 +93,7 @@ public class Board extends JPanel implements ActionListener {
 
     public void initLevel(int level) {
         bricks = new ArrayList<>();
+        brickCount = 0;
 
         bricks.clear();
 
@@ -150,6 +151,21 @@ public class Board extends JPanel implements ActionListener {
         config.loadConfig();
         gameState = GameStates.MAINMENU;
         playMusic(1);
+        currentLevel = 1;
+        initLevel(1);
+    }
+
+    public void resetGame() {
+        currentLevel = 1;
+        paddle.health = paddle.maxHealth;
+        brickCount = 0;
+        bricks.clear();
+        initLevel(1);
+        ball.setDefaultValue();
+        paddle.setDefaultValue();
+        gameState = GameStates.PLAYING;
+        stopMusic();
+        playMusic(2);
     }
 
     @Override
