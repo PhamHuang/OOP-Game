@@ -9,6 +9,7 @@ public class Main {
         window.setResizable(false);
 
         Board board = new Board();
+        board.initLevel(1);
         window.add(board);
 
         window.pack();
@@ -18,5 +19,6 @@ public class Main {
 
     public static void main(String[] args) {
         initWindow();
+
     }
 }

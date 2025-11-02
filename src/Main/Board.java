@@ -27,6 +27,25 @@ public class Board extends JPanel implements ActionListener {
     public Paddle paddle;
     public Ball ball;
     public ArrayList<Brick> bricks;
+    public int brickCount = 0;
+    private int currentLevel = 1;
+    private int maxLevel = 3;
+
+    private int[][] Blevel =
+            {
+                    {0, 0, 0, 0, 0, 0, 0, 0,
+                    0, 0, 0, 0, 0, 0, 0, 0,
+                    0, 0, 0, 0, 0, 0, 0, 1},
+
+                    {2, 2, 2, 2, 2, 2, 2, 2,
+                    1, 1, 1, 1, 1, 1, 1,
+                    3, 3, 3, 3, 3, 3, 3},
+
+                    {3, 3, 3, 3, 3, 3, 3, 3,
+                    3, 3, 3, 3, 3, 3, 3, 3,
+                    3, 3, 3, 3, 3, 3, 3, 3}
+
+            };
 
     public Board() {
         setPreferredSize(new Dimension(windowWidth, windowHeight));
@@ -44,7 +63,10 @@ public class Board extends JPanel implements ActionListener {
 
         paddle = new Paddle(this);
         ball = new Ball(this);
+<<<<<<< Updated upstream
         initBricks();
+=======
+>>>>>>> Stashed changes
 
         startGame();
     }
@@ -55,14 +77,58 @@ public class Board extends JPanel implements ActionListener {
             paddle.update();
             ball.update();
 
+            //ĐIỀU KIỆN QUA VÁN (HẾT GẠCH)
+            if () {
+                currentLevel++;
+                if (currentLevel > maxLevel) {
+                    gameState = GameStates.MAINMENU;
+                } else {
+                    initLevel(currentLevel);
+                }
+            } else {
+                System.out.println("con gach");
+            }
 
 
         }
         repaint();
     }
 
-    private void initBricks() {
+
+    public void initLevel(int level) {
         bricks = new ArrayList<>();
+
+        bricks.clear();
+
+
+        int brickWidth = 45;
+        int brickHeight = 20;
+
+        for(int i = 0; i < 24; i++) {
+
+                int j = i/8;
+                int x = (i - j * 8) * (brickWidth );
+
+                int y = i/8 * (brickHeight ) + 60;
+
+                if ( Blevel[currentLevel - 1][i] != 0) {
+                    bricks.add(new Brick(x, y, brickWidth, brickHeight, Blevel[currentLevel - 1][i]));
+                    if (Blevel[currentLevel - 1][i] > 0) {
+                        brickCount++;
+                    }
+                }
+
+        }
+
+        ball.setDefaultValue();
+        paddle.setDefaultValue();
+    }
+
+
+
+    /*
+    private void initBricks() {
+
 
         int rows = 5;
         int cols = 8;
@@ -79,7 +145,7 @@ public class Board extends JPanel implements ActionListener {
             }
         }
     }
-
+    */
 
     public void startGame() {
         timer = new Timer(16, this);

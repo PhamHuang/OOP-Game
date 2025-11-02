@@ -28,7 +28,7 @@ public class Ball {
     public void update() {
         x += speedX;
         y += speedY;
-        if(x <=0 || x + diameter >= board.windowWidth) {
+        if(x <0 || x + diameter > board.windowWidth) {
             speedX *= -1;
         }
 
@@ -84,9 +84,22 @@ public class Ball {
 
         for(Brick b : board.bricks) {
             if(!b.destroyed && getBounds().intersects(b.getBounds())) {
+
+
+
+                if (getBounds().y > b.getBounds().y || getBounds().y < b.getBounds().height) {
+                    speedY *= -1;
+                } else {
+                    speedX *= -1;
+                }
+
                 b.hit();
+<<<<<<< Updated upstream
                 speedY *= -1;
                 board.playSE(0);
+=======
+                board.playSE(4);
+>>>>>>> Stashed changes
                 break;
             }
         }
