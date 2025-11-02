@@ -63,10 +63,6 @@ public class Board extends JPanel implements ActionListener {
 
         paddle = new Paddle(this);
         ball = new Ball(this);
-<<<<<<< Updated upstream
-        initBricks();
-=======
->>>>>>> Stashed changes
 
         startGame();
     }
@@ -78,7 +74,7 @@ public class Board extends JPanel implements ActionListener {
             ball.update();
 
             //ĐIỀU KIỆN QUA VÁN (HẾT GẠCH)
-            if () {
+            if (brickCount == -1) {
                 currentLevel++;
                 if (currentLevel > maxLevel) {
                     gameState = GameStates.MAINMENU;
