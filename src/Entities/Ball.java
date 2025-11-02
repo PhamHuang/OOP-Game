@@ -95,6 +95,7 @@ public class Ball {
 
                 b.hit();
                 board.playSE(4);
+                board.brickCount--;
                 break;
             }
         }

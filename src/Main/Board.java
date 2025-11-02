@@ -34,16 +34,16 @@ public class Board extends JPanel implements ActionListener {
     private int[][] Blevel =
             {
                     {0, 0, 0, 0, 0, 0, 0, 0,
+                    0, 0, 0, 2, 0, 0, 0, 0,
+                    0, 0, 0, 0, 0, 0, 0, 0},
+
+                    {2, 0, 0, 1, 0, 0, 0, 0,
+                    1, 1, 1, 0, 1, 1, 1, 1,
+                    0, 0, 0, 0, 1, 0, 1, 0},
+
+                    {0, 0, 1, 0, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0,
-                    0, 0, 0, 0, 0, 0, 0, 1},
-
-                    {2, 2, 2, 2, 2, 2, 2, 2,
-                    1, 1, 1, 1, 1, 1, 1,
-                    3, 3, 3, 3, 3, 3, 3},
-
-                    {3, 3, 3, 3, 3, 3, 3, 3,
-                    3, 3, 3, 3, 3, 3, 3, 3,
-                    3, 3, 3, 3, 3, 3, 3, 3}
+                    0, 0, 0, 0, 0, 0, 0, 0}
 
             };
 
@@ -74,7 +74,7 @@ public class Board extends JPanel implements ActionListener {
             ball.update();
 
             //ĐIỀU KIỆN QUA VÁN (HẾT GẠCH)
-            if (brickCount == -1) {
+            if (brickCount == 0) {
                 currentLevel++;
                 if (currentLevel > maxLevel) {
                     gameState = GameStates.MAINMENU;
