@@ -25,7 +25,8 @@ public class UI {
     BufferedImage gameOverIMG;
     BufferedImage settingIMG;
 
-    BufferedImage normalBrick;
+    BufferedImage normalBrick1;
+    BufferedImage normalBrick2;
     BufferedImage multiBrick;
     BufferedImage unbrBrick;
     BufferedImage[] brickType;
@@ -47,7 +48,7 @@ public class UI {
         font5 = new Font("VNI-Cooper", Font.BOLD, 28);
 
         loadImg();
-        brickType = new BufferedImage[]{normalBrick, multiBrick, unbrBrick};
+        brickType = new BufferedImage[]{normalBrick1, normalBrick2, multiBrick, unbrBrick};
         powerUpType = new BufferedImage[]{extendPaddle, plusBall, stickyPaddle, plusHealth, shrinkPaddle};
     }
 
@@ -83,11 +84,11 @@ public class UI {
 
         //Sound setting
         g2.setFont(font3);
-        String[] choices = {"Control: WASD or Arrow keys ",
+        String[] choices = {"Control: AD or Arrow keys ",
                 "Power-up: ", "+) Extend paddle", "+) Extra ball", "+) Stick ball", "+) Extra health", "+) Shrink paddle",
                 "Brick type:", "+) Normal brick", "+) Multi-health brick", "+) Unbreakable brick"};
         int lineSpacing = 50;
-        int x = 50;
+        int x = 20;
         int startY = 50;
         int y = 0;
 
@@ -100,7 +101,7 @@ public class UI {
             g2.drawString(text, x, y);
         }
 
-        x = 280;
+        x = 230;
         startY = 107;
         for (int i = 0; i < powerUpType.length; i++) {
             y = startY + i * lineSpacing;
@@ -108,12 +109,13 @@ public class UI {
             g2.drawImage(powerUpType[i], x, y, 70, 70, null);
         }
 
-        startY = 412;
-        for (int i = 0; i < brickType.length; i++) {
-            y = startY + i * lineSpacing;
-
-            g2.drawImage(brickType[i], x, y, 80, 80, null);
-        }
+        y = 410;
+        g2.drawImage(brickType[0], x, y, 80, 80, null );
+        g2.drawImage(brickType[1], x + 80, y, 80, 80, null);
+        y = 460;
+        g2.drawImage(brickType[2], x, y, 80, 80, null );
+        y = 510;
+        g2.drawImage(brickType[3], x, y, 80, 80, null );
     }
 
     private void drawGameOver() {
@@ -344,7 +346,8 @@ public class UI {
             titleScreen = ImageIO.read(getClass().getResource("/rsc/images/TitleScreen.png"));
             gameOverIMG = ImageIO.read(getClass().getResource("/rsc/images/GameOver.png"));
             settingIMG = ImageIO.read(getClass().getResource("/rsc/images/Setting.png"));
-            normalBrick = ImageIO.read(getClass().getResource("/rsc/images/brick2.png"));
+            normalBrick1 = ImageIO.read(getClass().getResource("/rsc/images/brick2.png"));
+            normalBrick2 = ImageIO.read(getClass().getResource("/rsc/images/brick4.png"));
             multiBrick = ImageIO.read(getClass().getResource("/rsc/images/brick1.png"));
             unbrBrick = ImageIO.read(getClass().getResource("/rsc/images/brick5.png"));
             extendPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Extend.png"));
