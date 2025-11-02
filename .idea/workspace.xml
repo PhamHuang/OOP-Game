@@ -5,10 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ef3e7330-04b5-4df1-9f16-018963df9e10" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Entities/Ball.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entities/Ball.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Inputs/KeyHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Inputs/KeyHandler.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Main/Board.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main/Board.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Main/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/rsc/Config.txt" beforeDir="false" afterPath="$PROJECT_DIR$/src/rsc/Config.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

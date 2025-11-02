@@ -9,7 +9,6 @@ public class Main {
         window.setResizable(false);
 
         Board board = new Board();
-        board.initLevel(1);
         window.add(board);
 
         window.pack();
