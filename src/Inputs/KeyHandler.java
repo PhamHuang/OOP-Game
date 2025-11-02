@@ -27,13 +27,13 @@ public class KeyHandler implements KeyListener {
                     board.ui.hoverIndex--;
                     board.playSE(0);
                     if (board.ui.hoverIndex < 0) {
-                        board.ui.hoverIndex = 2;
+                        board.ui.hoverIndex = 3;
                     }
                 }
                 if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) {
                     board.ui.hoverIndex++;
                     board.playSE(0);
-                    if (board.ui.hoverIndex > 2) {
+                    if (board.ui.hoverIndex > 3) {
                         board.ui.hoverIndex = 0;
                     }
                 }
@@ -49,6 +49,10 @@ public class KeyHandler implements KeyListener {
                             board.stopMusic();
                             break;
                         case 2:
+                            board.gameState = GameStates.GUIDE;
+                            board.stopMusic();
+                            break;
+                        case 3:
                             System.exit(0);
                             break;
                     }
@@ -168,6 +172,44 @@ public class KeyHandler implements KeyListener {
 
                 if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
                     board.gameState = GameStates.PLAYING;
+                }
+                break;
+            case GAMEOVER:
+                if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP) {
+                    board.ui.hoverIndex--;
+                    board.playSE(0);
+                    if (board.ui.hoverIndex < 0) {
+                        board.ui.hoverIndex = 1;
+                    }
+                }
+                if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) {
+                    board.ui.hoverIndex++;
+                    board.playSE(0);
+                    if (board.ui.hoverIndex > 1) {
+                        board.ui.hoverIndex = 0;
+                    }
+                }
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    switch(board.ui.hoverIndex) {
+                        case 0:
+                            board.gameState = GameStates.PLAYING;
+                            board.stopMusic();
+                            board.playMusic(2);
+                            break;
+                        case 1:
+                            board.gameState = GameStates.MAINMENU;
+                            board.stopMusic();
+                            board.playMusic(1);
+                            break;
+                    }
+                    board.playSE(0);
+                    board.ui.hoverIndex = 0;
+                }
+                break;
+            case GUIDE:
+                if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+                    board.gameState = GameStates.MAINMENU;
+                    board.playMusic(1);
                 }
                 break;
         }

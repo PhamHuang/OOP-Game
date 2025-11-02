@@ -6,20 +6,22 @@ import java.awt.*;
 import java.awt.geom.Ellipse2D;
 
 public class Ball {
-    public int x, y, diameter;
+    public int x, y, diameter, count = 0;
     public int speedX = 5, speedY = -5;
     Board board;
     Paddle paddle;
+    Brick brick;
 
     public Ball(Board board) {
         this.board = board;
         this.paddle = board.paddle;
+        count ++;
         setDefaultValue();
     }
 
     public void setDefaultValue() {
         diameter = 10;
-        x = board.windowWidth / 2 - diameter / 2;
+        x = board.windowWidth /2 - diameter / 2;
         y = 530;
     }
 
@@ -37,21 +39,27 @@ public class Ball {
         checkCollisionWithPaddle();
         checkCollisionWithBricks();
 
-        if (y > board.windowHeight +100) {
-            paddle.health --;
-            System.out.println(paddle.health);
-            x = board.windowWidth / 2 - diameter / 2;
-            y = 530;
-            speedX = 0;
-            speedY = -5;
+        if (y > board.windowHeight + 100) {
+
+            {
+                paddle.health--;
+                board.playSE(6);
+                System.out.println(paddle.health);
+                paddle.x = board.windowWidth / 2 - paddle.width / 2;
+                setDefaultValue();
+                speedX = 0;
+                speedY = -5;
+            }
         }
-        
+
     }
-    
+
     public void checkCollisionWithPaddle() {
         Rectangle ballRect = new Rectangle(x,y,diameter,diameter);
+        //Rectangle brickRect = new Rectangle(brick.x, brick.y,diameter,diameter);
         Rectangle paddleRect = new Rectangle(paddle.x, paddle.y + 18 , paddle.width - 4, paddle.height-60);
         if(ballRect.intersects(paddleRect)) {
+            board.playSE(5);
             int paddleCenter = paddle.x + paddle.width /2;
             int ballCenter = x + diameter / 2;
             int diff = ballCenter - paddleCenter;
@@ -74,11 +82,13 @@ public class Ball {
     }
 
     public void checkCollisionWithBricks() {
+
+
         for(Brick b : board.bricks) {
             if(!b.destroyed && getBounds().intersects(b.getBounds())) {
                 b.hit();
                 speedY *= -1;
-                board.playSE(2);
+                board.playSE(4);
                 break;
             }
         }

@@ -1,4 +1,5 @@
 package Main;
+
 import Entities.Ball;
 import Entities.Paddle;
 import Inputs.KeyHandler;
@@ -40,11 +41,10 @@ public class Board extends JPanel implements ActionListener {
 
         this.addKeyListener(keyHD);
         this.setFocusable(true);
-     
+
         paddle = new Paddle(this);
         ball = new Ball(this);
         initBricks();
-
         startGame();
     }
 
@@ -53,14 +53,16 @@ public class Board extends JPanel implements ActionListener {
         if(gameState == GameStates.PLAYING) {
             paddle.update();
             ball.update();
-            repaint();
+
+
+
         }
-    repaint();
+        repaint();
     }
 
     private void initBricks() {
         bricks = new ArrayList<>();
-        
+
         int rows = 5;
         int cols = 8;
         int brickWidth = 45;
@@ -68,8 +70,8 @@ public class Board extends JPanel implements ActionListener {
 
         for(int i = 0; i < rows; i++) {
             for(int j = 0; j < cols; j++) {
-                int x = j * (brickWidth + 5) +10;
-                int y = i * (brickHeight + 5) + 50;
+                int x = j * (brickWidth ) ;
+                int y = i * (brickHeight ) + 60;
 
                 Brick b = new Brick(x, y, brickWidth, brickHeight, 3);
                 bricks.add(b);
@@ -86,14 +88,14 @@ public class Board extends JPanel implements ActionListener {
         gameState = GameStates.MAINMENU;
         playMusic(1);
     }
-    
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g.create();
 
         ui.draw(g2d);
-        
+
         if(gameState == GameStates.PLAYING) {
             paddle.draw(g2d);
             ball.draw(g2d);

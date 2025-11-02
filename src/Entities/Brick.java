@@ -21,37 +21,42 @@ public class Brick {
         Random rand = new Random();
         this.health = rand.nextInt(3) + 1;
         this.maxHealth = this.health;
-    
-    try {
-        imageRed = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick1.png"));
-        imageYellow = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick4.png"));
-        imageBlue = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick2.png"));
-       }   catch (IOException e) {
-        e.printStackTrace();
-       }
-    } 
+
+        try {
+            imageRed = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick1.png"));
+            imageYellow = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick4.png"));
+            imageBlue = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick2.png"));
+        }   catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     public void draw(Graphics2D g2) {
         if(!destroyed) {
             BufferedImage imgToDraw = getImageForHealth();
-            g2.drawImage(imgToDraw, x, y, width, height, null);
+            g2.drawImage(imgToDraw, x, y, width + 25, height + 50, null);
         }
     }
-    
+
     private BufferedImage getImageForHealth() {
         if(health == maxHealth) return imageRed;
         else if(health == 2) return imageYellow;
-        else return imageBlue;
+        else if(health == 1) return imageBlue;
+        return imageRed;
     }
 
     public void hit() {
         health--;
-        if(health <= 0) {
+        if(health == 0 || health == -1) {
             destroyed = true;
+        }
+
+        if(health <= -2) {
+            health = -2;
         }
     }
 
     public Rectangle getBounds() {
-        return new Rectangle(x, y, width-5, height-10);
+        return new Rectangle(x + 20, y + 20, width , height);
     }
 }

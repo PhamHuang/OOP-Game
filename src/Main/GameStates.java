@@ -2,10 +2,10 @@ package Main;
 
 public enum GameStates {
     //Main menu
-    MAINMENU, SETTINGS,
+    MAINMENU, SETTINGS, GUIDE,
 
     //Play
-    PLAYING, PAUSEMENU, NEXTLEVEL,
+    PLAYING, PAUSEMENU,
 
     //End game
     GAMEOVER, WINNING;
