@@ -35,7 +35,7 @@ public class Board extends JPanel implements ActionListener {
             {
                     {0, 0, 0, 0, 0, 0, 0, 0,
                     0, 0, 0, 2, 0, 0, 0, 0,
-                    0, 0, 0, 0, 0, 0, 0, 0},
+                    0, 0, 0, 0, 0, -2, 0, 0},
 
                     {0, 0, 0, 2, 0, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0,
@@ -200,3 +200,4 @@ public class Board extends JPanel implements ActionListener {
         soundE.play();
     }
 }
+
