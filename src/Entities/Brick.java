@@ -3,16 +3,14 @@ package Entities;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.util.Random;
 import javax.imageio.ImageIO;
 
 public class Brick {
     public int x, y, width, height;
     public boolean destroyed = false;
-    public int health, maxHealth;
-    public static int destroyedCount = 0;
+    public int health;
 
-    private BufferedImage imageBlue, imageYellow , imageRed;
+    private BufferedImage imageBlue, imageYellow , imageRed, imagePur;
 
     public Brick(int x, int y, int width, int height, int health) {
         this.x = x;
@@ -20,12 +18,12 @@ public class Brick {
         this.width = width;
         this.height = height;
         this.health = health;
-        this.maxHealth = this.health;
 
         try {
             imageRed = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick1.png"));
             imageYellow = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick4.png"));
             imageBlue = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick2.png"));
+            imagePur = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick5.png"));
         }   catch (IOException e) {
             e.printStackTrace();
         }
@@ -39,17 +37,17 @@ public class Brick {
     }
 
     private BufferedImage getImageForHealth() {
-        if(health == maxHealth) return imageRed;
+        if(health == 3) return imageRed;
         else if(health == 2) return imageYellow;
         else if(health == 1) return imageBlue;
-        return imageRed;
+        else if (health == -2) return imagePur;
+        return null;
     }
 
     public void hit() {
         health--;
         if(health == 0 || health == -1) {
             destroyed = true;
-            destroyedCount ++;
         }
 
         if(health <= -2) {
