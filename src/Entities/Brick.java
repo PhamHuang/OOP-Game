@@ -1,5 +1,7 @@
 package Entities;
 
+import Main.Board;
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -12,12 +14,16 @@ public class Brick {
 
     private BufferedImage imageBlue, imageYellow , imageRed, imagePur;
 
-    public Brick(int x, int y, int width, int height, int health) {
+    // Brick.java
+    public Board board;
+
+    public Brick(int x, int y, int width, int height, int health, Board board) {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.health = health;
+        this.board = board;
 
         try {
             imageRed = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick1.png"));
@@ -44,14 +50,28 @@ public class Brick {
         return null;
     }
 
+    // Trong Brick.hit()
     public void hit() {
         health--;
-        if(health == 0 || health == -1) {
+        if (health == 0 || health == -1) {
             destroyed = true;
+            // Chỉ tạo power-up nếu gạch có thể phá (health > 0 ban đầu)
+            if (health != -2) {
+                createPowerUp();
+            }
         }
 
-        if(health <= -2) {
+        if (health <= -2) {
             health = -2;
+        }
+    }
+
+    private void createPowerUp() {
+        if (Math.random() < 0.3) { // 30% cơ hội
+            int type = (int) (Math.random() * 4); // 0: extend, 1: shrink, 2: health, 3: ball
+            BufferedImage img = board.ui.powerUpType[type];
+            PowerUp pu = new PowerUp(x + width/2 - 20, y, type, img);
+            board.powerUps.add(pu);
         }
     }
 

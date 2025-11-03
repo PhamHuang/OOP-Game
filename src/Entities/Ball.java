@@ -10,7 +10,6 @@ public class Ball {
     public int speedX = 5, speedY = -5;
     Board board;
     Paddle paddle;
-    Brick brick;
 
     public Ball(Board board) {
         this.board = board;
@@ -42,7 +41,6 @@ public class Ball {
         if (y > board.windowHeight + 100) {
 
             {
-                paddle.health--;
                 board.playSE(6);
                 System.out.println(paddle.health);
                 paddle.x = board.windowWidth / 2 - paddle.width / 2;

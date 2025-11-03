@@ -2,6 +2,7 @@ package Main;
 
 import Entities.Ball;
 import Entities.Paddle;
+import Entities.PowerUp;
 import Inputs.KeyHandler;
 import Entities.Brick;
 import levels.LevelManager;
@@ -32,6 +33,19 @@ public class Board extends JPanel implements ActionListener {
     public int brickCount = 0;
     public LevelManager levelManager;
 
+    // Trong class Board
+    public ArrayList<Ball> balls;
+    public ArrayList<PowerUp> powerUps;
+
+    // Power-up timers
+    private long extendTimer = 0, shrinkTimer = 0;
+    private final long POWERUP_DURATION = 10000; // 10s
+
+    // Paddle size states
+    private int defaultPaddleWidth = 100;
+    private boolean paddleExtended = false;
+    private boolean paddleShrinked = false;
+
     public Board() {
         setPreferredSize(new Dimension(windowWidth, windowHeight));
         setBackground(Color.BLACK);
@@ -56,22 +70,109 @@ public class Board extends JPanel implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if(gameState == GameStates.PLAYING) {
+        if (gameState == GameStates.PLAYING) {
             paddle.update();
-            ball.update();
 
-            //ĐIỀU KIỆN QUA VÁN (HẾT GẠCH)
+            // Cập nhật tất cả bóng
+            for (int i = balls.size() - 1; i >= 0; i--) {
+                Ball ball = balls.get(i);
+                ball.update();
+                if (ball.y > windowHeight + 100) {
+                    balls.remove(i);
+                    playSE(6);
+                }
+            }
+
+            // Kiểm tra thua: tất cả bóng rơi
+            if (balls.isEmpty()) {
+                paddle.health--;
+                if (paddle.health <= 0) {
+                    gameState = GameStates.GAMEOVER;
+                    stopMusic();
+                    playSE(3);
+                } else {
+                    createBall(); // Respawn 1 bóng
+                    paddle.x = windowWidth / 2 - paddle.width / 2;
+                }
+            }
+
+            // Cập nhật power-up
+            for (int i = powerUps.size() - 1; i >= 0; i--) {
+                PowerUp pu = powerUps.get(i);
+                pu.update();
+                if (!pu.isActive()) powerUps.remove(i);
+            }
+
+            // Kiểm tra va chạm paddle với power-up
+            checkPowerUpCollision();
+
+            // Cập nhật hiệu ứng power-up
+            updatePowerUpEffects();
+
+            // Kiểm tra qua level
             if (brickCount == 0) {
                 if (levelManager.isLastLevel()) {
                     gameState = GameStates.MAINMENU;
                 } else {
                     levelManager.nextLevel();
+                    resetPaddleSize(); // Reset paddle khi qua level
                 }
-            } else {
-                System.out.println("con gach");
             }
         }
         repaint();
+    }
+
+    private void checkPowerUpCollision() {
+        Rectangle paddleRect = new Rectangle(paddle.x, paddle.y, paddle.width, paddle.height);
+        for (int i = powerUps.size() - 1; i >= 0; i--) {
+            PowerUp pu = powerUps.get(i);
+            if (pu.isActive() && paddleRect.intersects(pu.getBounds())) {
+                applyPowerUp(pu.getType());
+                pu.collect();
+                playSE(6); // Âm thanh nhận power-up
+            }
+        }
+    }
+
+    private void applyPowerUp(int type) {
+        switch (type) {
+            case PowerUp.TYPE_EXTEND:
+                if (!paddleExtended || System.currentTimeMillis() - extendTimer > POWERUP_DURATION) {
+                    paddle.width = 150;
+                    paddleExtended = true;
+                    extendTimer = System.currentTimeMillis();
+                }
+                break;
+            case PowerUp.TYPE_SHRINK:
+                if (!paddleShrinked || System.currentTimeMillis() - shrinkTimer > POWERUP_DURATION) {
+                    paddle.width = 60;
+                    paddleShrinked = true;
+                    shrinkTimer = System.currentTimeMillis();
+                }
+                break;
+            case PowerUp.TYPE_HEALTH:
+                if (paddle.health < paddle.maxHealth) {
+                    paddle.health++;
+                }
+                break;
+            case PowerUp.TYPE_BALL:
+                createBall();
+                break;
+        }
+    }
+
+    private void updatePowerUpEffects() {
+        long now = System.currentTimeMillis();
+
+        if (paddleExtended && now - extendTimer > POWERUP_DURATION) {
+            if (!paddleShrinked) paddle.width = defaultPaddleWidth;
+            paddleExtended = false;
+        }
+
+        if (paddleShrinked && now - shrinkTimer > POWERUP_DURATION) {
+            if (!paddleExtended) paddle.width = defaultPaddleWidth;
+            paddleShrinked = false;
+        }
     }
 
     public void startGame() {
@@ -81,15 +182,38 @@ public class Board extends JPanel implements ActionListener {
         config.loadConfig();
         gameState = GameStates.MAINMENU;
         playMusic(1);
+
+        balls = new ArrayList<>();
+        powerUps = new ArrayList<>();
         levelManager.reset();
     }
 
     public void resetGame() {
         paddle.health = paddle.maxHealth;
+        balls.clear();
+        powerUps.clear();
+        createBall(); // Tạo 1 bóng ban đầu
+        resetPaddleSize();
         levelManager.reset();
         gameState = GameStates.PLAYING;
         stopMusic();
         playMusic(2);
+    }
+
+    public void createBall() {
+        if (balls.size() < 3) {
+            Ball newBall = new Ball(this);
+            newBall.setDefaultValue();
+            balls.add(newBall);
+        }
+    }
+
+    public void resetPaddleSize() {
+        paddle.width = defaultPaddleWidth;
+        paddleExtended = false;
+        paddleShrinked = false;
+        extendTimer = 0;
+        shrinkTimer = 0;
     }
 
     @Override
@@ -99,12 +223,11 @@ public class Board extends JPanel implements ActionListener {
 
         ui.draw(g2d);
 
-        if(gameState == GameStates.PLAYING) {
+        if (gameState == GameStates.PLAYING) {
             paddle.draw(g2d);
-            ball.draw(g2d);
-            for(Brick b : bricks) {
-                b.draw(g2d);
-            }
+            for (Ball b : balls) b.draw(g2d);
+            for (Brick b : bricks) b.draw(g2d);
+            for (PowerUp pu : powerUps) pu.draw(g2d);
         }
         g2d.dispose();
     }

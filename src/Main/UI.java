@@ -34,9 +34,8 @@ public class UI {
     BufferedImage plusHealth;
     BufferedImage extendPaddle;
     BufferedImage shrinkPaddle;
-    BufferedImage stickyPaddle;
     BufferedImage plusBall;
-    BufferedImage[] powerUpType;
+    public BufferedImage[] powerUpType;
 
     private long levelTransitionTime = 0;
     private boolean showLevelPopup = false;
@@ -52,7 +51,7 @@ public class UI {
 
         loadImg();
         brickType = new BufferedImage[]{normalBrick, multiBrick1, multiBrick2, unbrBrick};
-        powerUpType = new BufferedImage[]{extendPaddle, plusBall, stickyPaddle, plusHealth, shrinkPaddle};
+        powerUpType = new BufferedImage[]{extendPaddle, plusBall, plusHealth, shrinkPaddle};
     }
 
     public void draw(Graphics2D g2) {
@@ -90,7 +89,7 @@ public class UI {
         //Sound setting
         g2.setFont(font3);
         String[] choices = {"Control: AD or Arrow keys ",
-                "Power-up: ", "+) Extend paddle", "+) Extra ball", "+) Stick ball", "+) Extra health", "+) Shrink paddle",
+                "Power-up: ", "+) Extend paddle", "+) Extra ball", "+) Extra health", "+) Shrink paddle",
                 "Brick type:", "+) Normal brick", "+) Multi-health brick", "+) Unbreakable brick"};
         int lineSpacing = 50;
         int x = 20;
@@ -114,12 +113,12 @@ public class UI {
             g2.drawImage(powerUpType[i], x, y, 70, 70, null);
         }
 
-        y = 410;
+        y = 360;
         g2.drawImage(brickType[0], x, y, 80, 80, null );
-        y = 460;
+        y = 410;
         g2.drawImage(brickType[1], x, y, 80, 80, null );
         g2.drawImage(brickType[2], x + 80, y, 80, 80, null );
-        y = 510;
+        y = 460;
         g2.drawImage(brickType[3], x, y, 80, 80, null );
     }
 
@@ -367,32 +366,20 @@ public class UI {
         int x = getCenterX(text);
         int y = 260;
 
-        // Hiệu ứng glow + pulse
-        float alpha = 1.0f - (elapsed / 2000.0f); // Mờ dần
-        int pulseSize = (int) (40 * (1 + Math.sin(elapsed * 0.01) * 0.3));
-
-        // Glow nhiều lớp
-        for (int i = 5; i >= 0; i--) {
-            float a = alpha * (1.0f - i * 0.15f);
-            g2.setColor(new Color(255, 255, 0, (int)(a * 255)));
-            g2.drawString(text, x - i, y - i);
-        }
-
         // Text chính
+        g2.setColor(Color.YELLOW);
+        g2.drawString(text, x + 2, y + 2);
         g2.setColor(Color.WHITE);
         g2.drawString(text, x, y);
 
-        // Hiệu ứng pulse tròn
-        g2.setColor(new Color(255, 255, 0, (int)(alpha * 100)));
-        g2.fillOval(x + 60, y + 20, pulseSize, pulseSize);
     }
 
     // Method: Hiển thị Level nhỏ góc trên
     private void drawLevel() {
         g2.setFont(font3);
         String text = "Level " + board.levelManager.getCurrentLevelNumber();
-        int x = 22;
-        int y = 55;
+        int x = getCenterX(text);
+        int y = 45;
 
         // Shadow
         g2.setColor(new Color(0, 0, 0, 120));
@@ -424,7 +411,6 @@ public class UI {
             plusHealth = ImageIO.read(getClass().getResource("/rsc/images/PU-Health.png"));
             plusBall = ImageIO.read(getClass().getResource("/rsc/images/PU-Ball.png"));
             shrinkPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Shrink.png"));
-            stickyPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Stick.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }

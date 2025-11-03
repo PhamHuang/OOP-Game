@@ -19,20 +19,20 @@ public class LevelManager {
 
         // Khởi tạo 3 level
         levels[0] = new Level(new int[][]{
-                {0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 2, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, -2, 0, 0}
+                {0, 0, 1, 1, 1, 0, 0, 0},
+                {0, 0, 1, 2, 1, 0, 0, 0},
+                {0, 0, 1, 1, 1, -2, 0, 0}
         });
 
         levels[1] = new Level(new int[][]{
-                {0, 0, 0, 2, 0, 0, 0, 0},
+                {0, 0, 0, 3, 2, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 1, 0, 1, 0}
+                {0, 0, 0, 0, 0, 0, 0, 0}
         });
 
         levels[2] = new Level(new int[][]{
-                {0, 0, 2, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 0, 0},
+                {0, 0, 3, 2, 0, 0, 0, 0},
+                {0, 0, 0, 0, 1, 0, 0, 0},
                 {0, 0, 0, 0, 0, 0, 0, 0}
         });
 
@@ -53,7 +53,7 @@ public class LevelManager {
                 if (value != 0) {
                     int x = col * brickWidth;
                     int y = row * brickHeight + 60;
-                    Brick brick = new Brick(x, y, brickWidth, brickHeight, value);
+                    Brick brick = new Brick(x, y, brickWidth, brickHeight, value, board);
                     board.bricks.add(brick);
                     if (value > 0) {
                         board.brickCount++;
@@ -83,7 +83,11 @@ public class LevelManager {
         if (currentLevelIndex >= maxLevel) {
             board.gameState = GameStates.MAINMENU;
         } else {
-            loadCurrentLevel(); // Sẽ tự gọi showLevelPopup nếu level thay đổi
+            board.balls.clear();
+            board.powerUps.clear();
+            board.createBall();
+            board.resetPaddleSize(); // Reset paddle
+            loadCurrentLevel();
         }
     }
 
