@@ -4,6 +4,7 @@ import Entities.Ball;
 import Entities.Paddle;
 import Inputs.KeyHandler;
 import Entities.Brick;
+import Entities.PowerUp;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -25,16 +26,17 @@ public class Board extends JPanel implements ActionListener {
     public Sound soundE;
 
     public Paddle paddle;
-    public Ball ball;
+    public ArrayList<Ball> balls;
     public ArrayList<Brick> bricks;
+    public ArrayList<PowerUp> powerUps = new ArrayList<>();
     public int brickCount = 0;
     private int currentLevel = 1;
     private int maxLevel = 3;
 
     private int[][] Blevel =
             {
-                    {0, 0, 0, 0, 0, 0, 0, 0,
-                    0, 0, 0, 2, 0, 0, 0, 0,
+                    {1, 1, 1, 1, 1, 1, 1, 1,
+                    0, 0, 0, 2, 1, 0, 0, 0,
                     0, 0, 0, 0, 0, 0, 0, 0},
 
                     {0, 0, 0, 2, 0, 0, 0, 0,
@@ -62,7 +64,7 @@ public class Board extends JPanel implements ActionListener {
         this.setFocusable(true);
 
         paddle = new Paddle(this);
-        ball = new Ball(this);
+        balls = new ArrayList<>();
 
         startGame();
     }
@@ -71,8 +73,20 @@ public class Board extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if(gameState == GameStates.PLAYING) {
             paddle.update();
-            ball.update();
+            for(int i=0; i<balls.size();i++) {
+                Ball b = balls.get(i);
+                b.update();
+            }
 
+            for(int i = 0; i<powerUps.size();i++) {
+                PowerUp p = powerUps.remove(i--);
+                p.update();
+                if(!p.active){ 
+                  powerUps.remove(i);
+                  i--;
+                }
+            }
+            
             //ĐIỀU KIỆN QUA VÁN (HẾT GẠCH)
             if (brickCount == 0) {
                 currentLevel++;
@@ -89,7 +103,6 @@ public class Board extends JPanel implements ActionListener {
         }
         repaint();
     }
-
 
     public void initLevel(int level) {
         bricks = new ArrayList<>();
@@ -109,7 +122,7 @@ public class Board extends JPanel implements ActionListener {
                 int y = i/8 * (brickHeight ) + 60;
 
                 if ( Blevel[currentLevel - 1][i] != 0) {
-                    bricks.add(new Brick(x, y, brickWidth, brickHeight, Blevel[currentLevel - 1][i]));
+                    bricks.add(new Brick(this, x, y, brickWidth, brickHeight, Blevel[currentLevel - 1][i]));
                     if (Blevel[currentLevel - 1][i] > 0) {
                         brickCount++;
                     }
@@ -117,7 +130,7 @@ public class Board extends JPanel implements ActionListener {
 
         }
 
-        ball.setDefaultValue();
+        for(Ball b : balls) b.setDefaultValue();
         paddle.setDefaultValue();
     }
 
@@ -153,6 +166,9 @@ public class Board extends JPanel implements ActionListener {
         playMusic(1);
         currentLevel = 1;
         initLevel(1);
+
+        Ball ball = new Ball(this);
+        balls.add(ball);
     }
 
     public void resetGame() {
@@ -161,13 +177,28 @@ public class Board extends JPanel implements ActionListener {
         brickCount = 0;
         bricks.clear();
         initLevel(1);
-        ball.setDefaultValue();
+        for(Ball b : balls) b.setDefaultValue();
         paddle.setDefaultValue();
         gameState = GameStates.PLAYING;
         stopMusic();
         playMusic(2);
     }
+    public void spawnPowerUp(int x, int y,String type) {
+        powerUps.add(new PowerUp(this, x, y, type));
+    }
 
+    public void addBalls(int count)  {
+        for(int i = 0; i< count; i++) {
+            balls.add(new Ball(this));
+        }
+    }
+    
+    public void multiplyBalls(int factor) {
+        int current = balls.size();
+        for(int i =0; i < current * (factor-1);i++ ) {
+            balls.add(new Ball(this));
+        }
+    }
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -177,9 +208,12 @@ public class Board extends JPanel implements ActionListener {
 
         if(gameState == GameStates.PLAYING) {
             paddle.draw(g2d);
-            ball.draw(g2d);
+            for(Ball b: balls) b.draw(g2d);
             for(Brick b : bricks) {
                 b.draw(g2d);
+            }
+            for(PowerUp p : powerUps) {
+                p.draw(g2d);
             }
         }
         g2d.dispose();
