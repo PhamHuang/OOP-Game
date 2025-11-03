@@ -65,5 +65,9 @@ public class Paddle extends Entity {
         g2.drawImage(paddleIMG, x, y, width, height, null);
     }
 
+    public Rectangle getBounds() {
+        return new Rectangle(x, y, width, height);
+    }
 
+    
 }

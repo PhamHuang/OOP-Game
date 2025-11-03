@@ -3,18 +3,24 @@ package Entities;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Random;
 import javax.imageio.ImageIO;
+import Entities.PowerUp;
+import Main.Board;
 
 public class Brick {
     public int x, y, width, height;
     public boolean destroyed = false;
     public int health, maxHealth;
     public static int destroyedCount = 0;
+    
 
     private BufferedImage imageBlue, imageYellow , imageRed;
+    private Board board;
 
-    public Brick(int x, int y, int width, int height, int health) {
+    public Brick(Board board,int x, int y, int width, int height, int health) {
+        this.board = board;
         this.x = x;
         this.y = y;
         this.width = width;
@@ -50,6 +56,10 @@ public class Brick {
         if(health == 0 || health == -1) {
             destroyed = true;
             destroyedCount ++;
+            if(Math.random() < 0.99) {
+                String type = Math.random() < 0.5 ? "plus3" : "times3";
+                board.spawnPowerUp(x + width / 2, y + height / 2, type);
+            }
         }
 
         if(health <= -2) {
