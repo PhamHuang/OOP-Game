@@ -384,11 +384,11 @@ public class UI {
 
         // Shadow
         g2.setColor(new Color(0, 0, 0, 120));
-        g2.drawString(text, x + 50, y + 1);
+        g2.drawString(text, x + 55, y + 1);
 
         // Text sáng
         g2.setColor(Color.CYAN);
-        g2.drawString(text, x + 49, y);
+        g2.drawString(text, x + 54, y);
     }
 
     private void drawScore() {

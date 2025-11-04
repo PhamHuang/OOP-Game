@@ -15,7 +15,7 @@ import java.util.ArrayList;
 
 
 public class Board extends JPanel implements ActionListener {
-    public final int windowWidth = 400;
+    public final int windowWidth = 387;
     public final int windowHeight = 600;
 
     public static GameStates gameState;
