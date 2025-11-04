@@ -37,8 +37,13 @@ public class Ball {
 
         x += speedX;
         y += speedY;
-        if(x <0 || x + diameter > board.windowWidth) {
-            speedX *= -1;
+        if(x < 0 || x + diameter > board.windowWidth) {
+
+            if(x <= 0) {
+                speedX = Math.abs(speedX);
+            } else {
+                speedX = -Math.abs(speedX);
+            }
             board.playSE(5);
         }
 
