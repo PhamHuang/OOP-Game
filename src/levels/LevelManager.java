@@ -24,15 +24,15 @@ public class LevelManager {
         });
 
         levels[1] = new Level(new int[][]{
-                {1, 1, 1, 1, 1, 1, 1, 1},
-                {1, 1, 1, 1, 1, 1, 1, 1},
-                {2, 2, 2, 2, 2, 2, 2, 2}
+                {0, 0, 0, 0, 0, 0, 0, 0},
+                {0, 0, 0, 1, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0, 0, 0, 0}
         });
 
         levels[2] = new Level(new int[][]{
-                {1, 1, 1, 1, 1, 1, -2, 3},
-                {1, 3, 3, 3, 3, -2, 3, 3},
-                {1, 3, -2, -2, -2, 3, 3, 3}
+                {0, 0, 0, 0, 0, 0, 0, 0},
+                {0, 0, 0, 1, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0, 0, 0, 0}
         });
 
         this.maxLevel = levels.length;
@@ -80,7 +80,7 @@ public class LevelManager {
     public void nextLevel() {
         currentLevelIndex++;
         if (currentLevelIndex >= maxLevel) {
-            board.gameState = GameStates.MAINMENU;
+            board.gameState = GameStates.WINNING;
         } else {
             board.balls.clear();
             board.powerUps.clear();

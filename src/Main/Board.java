@@ -121,6 +121,8 @@ public class Board extends JPanel implements ActionListener {
                         paddle.highScore = paddle.score;
                     }
                     gameState = GameStates.WINNING;
+                    stopMusic();
+                    playSE(8);
                 } else {
                     levelManager.nextLevel();
 
@@ -138,7 +140,7 @@ public class Board extends JPanel implements ActionListener {
             if (pu.isActive() && paddleRect.intersects(pu.getBounds())) {
                 applyPowerUp(pu.getType());
                 pu.collect();
-                playSE(6); // Âm thanh nhận power-up
+                playSE(7); // Âm thanh nhận power-up
             }
         }
     }
@@ -220,6 +222,7 @@ public class Board extends JPanel implements ActionListener {
         if (balls.size() < 3) {
             Ball newBall = new Ball(this);
             newBall.setDefaultValue();
+            paddle.x = windowWidth / 2 - paddle.width / 2;
             balls.add(newBall);
         }
     }

@@ -6,7 +6,7 @@ import java.net.URL;
 
 public class Sound {
     Clip clip;
-    URL[] soundURL = new URL[7];
+    URL[] soundURL = new URL[9];
     FloatControl fc;
     public int volumeScale = 3;
     float volume;
@@ -19,6 +19,8 @@ public class Sound {
         soundURL[4] = getClass().getResource("/rsc/sounds/bricksBrake.wav");
         soundURL[5] = getClass().getResource("/rsc/sounds/paddleHit.wav");
         soundURL[6] = getClass().getResource("/rsc/sounds/healthLose.wav");
+        soundURL[7] = getClass().getResource("/rsc/sounds/powerUp.wav");
+        soundURL[8] = getClass().getResource("/rsc/sounds/victory.wav");
     }
 
     public void setFile(int index) {
