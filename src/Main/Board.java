@@ -117,8 +117,10 @@ public class Board extends JPanel implements ActionListener {
 
 
                 if (levelManager.isLastLevel()) {
-                    paddle.highScore += 1000;
-                    gameState = GameStates.MAINMENU;
+                    if(paddle.score > paddle.highScore) {
+                        paddle.highScore = paddle.score;
+                    }
+                    gameState = GameStates.WINNING;
                 } else {
                     levelManager.nextLevel();
 

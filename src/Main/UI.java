@@ -23,6 +23,7 @@ public class UI {
     BufferedImage healthIMG;
     BufferedImage newGameIMG;
     BufferedImage gameOverIMG;
+    BufferedImage winIMG;
     BufferedImage settingIMG;
 
     BufferedImage normalBrick;
@@ -80,6 +81,9 @@ public class UI {
             case GAMEOVER:
                 drawGameOver();
                 break;
+            case WINNING:
+                drawWin();
+                break;
         }
     }
 
@@ -121,6 +125,47 @@ public class UI {
         g2.drawImage(brickType[2], x + 80, y, 80, 80, null );
         y = 460;
         g2.drawImage(brickType[3], x, y, 80, 80, null );
+    }
+
+    private void drawWin() {
+        //Background
+        drawBackGround(winIMG);
+
+        g2.setFont(font3);
+        String text1 = "SCORE: " + board.paddle.score;
+        int x = getCenterX(text1);
+        int y = 150;
+
+        g2.setColor(Color.CYAN);
+        g2.drawString(text1, x, y);
+
+        if(board.paddle.score >= board.paddle.highScore)
+        {
+            String text2 = "YOU GOT A HIGHSCORE!";
+            int x1 = getCenterX(text2);
+            int y1 = 180;
+
+            g2.setColor(Color.YELLOW);
+            g2.drawString(text2, x1, y1);
+        }
+
+        //Retry and Quit
+        g2.setFont(font5);
+        String[] texts = {"Play again", "Quit"};
+        int lineSpacing = 50;
+        int startY = y + 300;
+        for (int i = 0; i < texts.length; i++) {
+            String text = texts[i];
+            x = getCenterX(texts[0]);
+            y = startY + i * lineSpacing;
+
+            if (i == hoverIndex) {
+                g2.setColor(Color.YELLOW);
+            } else {
+                g2.setColor(Color.WHITE);
+            }
+            g2.drawString(text, x, y);
+        }
     }
 
     private void drawGameOver() {
@@ -423,6 +468,7 @@ public class UI {
             newGameIMG = ImageIO.read(getClass().getResource("/rsc/images/newgame.png"));
             titleScreen = ImageIO.read(getClass().getResource("/rsc/images/TitleScreen.png"));
             gameOverIMG = ImageIO.read(getClass().getResource("/rsc/images/GameOver.png"));
+            winIMG      = ImageIO.read(getClass().getResource("/rsc/images/win.png"));
             settingIMG = ImageIO.read(getClass().getResource("/rsc/images/Setting.png"));
             normalBrick = ImageIO.read(getClass().getResource("/rsc/images/brick2.png"));
             multiBrick1 = ImageIO.read(getClass().getResource("/rsc/images/brick1.png"));

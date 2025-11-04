@@ -49,6 +49,7 @@ public class Ball {
 
         if(y <= 0 ) {
             speedY *= -1;
+            board.playSE(5);
         }
 
         checkCollisionWithPaddle();

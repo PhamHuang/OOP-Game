@@ -17,7 +17,6 @@ public class LevelManager {
         this.board = board;
         this.levels = new Level[3];
 
-        // Khởi tạo 3 level
         levels[0] = new Level(new int[][]{
                 {0, 0, 0, 0, 0, 0, 0, 0},
                 {1, 1, 1, 1, 1, 1, 1, 1},
@@ -31,9 +30,9 @@ public class LevelManager {
         });
 
         levels[2] = new Level(new int[][]{
-                {3, -2, 3, 3, 3, 3, -2, 3},
-                {3, -2, -2, 3, 3, -2, -2, 3},
-                {3, 3, 3, 3, 3, 3, 3, 3}
+                {1, 1, 1, 1, 1, 1, -2, 3},
+                {1, 3, 3, 3, 3, -2, 3, 3},
+                {1, 3, -2, -2, -2, 3, 3, 3}
         });
 
         this.maxLevel = levels.length;
