@@ -34,9 +34,11 @@ public class UI {
     BufferedImage plusHealth;
     BufferedImage extendPaddle;
     BufferedImage shrinkPaddle;
-    BufferedImage stickyPaddle;
     BufferedImage plusBall;
-    BufferedImage[] powerUpType;
+    public BufferedImage[] powerUpType;
+
+    private long levelTransitionTime = 0;
+    private boolean showLevelPopup = false;
 
 
     public UI(Board board) {
@@ -49,7 +51,7 @@ public class UI {
 
         loadImg();
         brickType = new BufferedImage[]{normalBrick, multiBrick1, multiBrick2, unbrBrick};
-        powerUpType = new BufferedImage[]{extendPaddle, plusBall, stickyPaddle, plusHealth, shrinkPaddle};
+        powerUpType = new BufferedImage[]{extendPaddle, plusBall, plusHealth, shrinkPaddle};
     }
 
     public void draw(Graphics2D g2) {
@@ -62,6 +64,9 @@ public class UI {
             case PLAYING:
                 drawBackGround(newGameIMG);
                 drawPlayerHealth();
+                drawLevel();         // ← Level nhỏ góc
+                drawScore();
+                drawLevelPopup(g2);  // ← Popup khi chuyển level
                 break;
             case SETTINGS:
                 drawSettingMenu();
@@ -85,7 +90,7 @@ public class UI {
         //Sound setting
         g2.setFont(font3);
         String[] choices = {"Control: AD or Arrow keys ",
-                "Power-up: ", "+) Extend paddle", "+) Extra ball", "+) Stick ball", "+) Extra health", "+) Shrink paddle",
+                "Power-up: ", "+) Extend paddle", "+) Extra ball", "+) Extra health", "+) Shrink paddle",
                 "Brick type:", "+) Normal brick", "+) Multi-health brick", "+) Unbreakable brick"};
         int lineSpacing = 50;
         int x = 20;
@@ -109,12 +114,12 @@ public class UI {
             g2.drawImage(powerUpType[i], x, y, 70, 70, null);
         }
 
-        y = 410;
+        y = 360;
         g2.drawImage(brickType[0], x, y, 80, 80, null );
-        y = 460;
+        y = 410;
         g2.drawImage(brickType[1], x, y, 80, 80, null );
         g2.drawImage(brickType[2], x + 80, y, 80, 80, null );
-        y = 510;
+        y = 460;
         g2.drawImage(brickType[3], x, y, 80, 80, null );
     }
 
@@ -152,7 +157,7 @@ public class UI {
 
     private void drawPlayerHealth() {
         for (int i = 1; i <= Paddle.health; i++) {
-            g2.drawImage(healthIMG, 25 * i, 20, 30, 30, null);
+            g2.drawImage(healthIMG, 25 * i + 270, 20, 30, 30, null);
         }
     }
 
@@ -333,6 +338,79 @@ public class UI {
         board.config.saveConfig();
     }
 
+    public void showLevelPopup() {
+        showLevelPopup = true;
+        levelTransitionTime = System.currentTimeMillis();
+    }
+
+    private void drawLevelPopup(Graphics2D g2) {
+        if (!showLevelPopup) return;
+
+        long elapsed = System.currentTimeMillis() - levelTransitionTime;
+        if (elapsed > 2000) { // Hiển thị 2 giây
+            showLevelPopup = false;
+            return;
+        }
+
+        // Nền mờ
+        g2.setColor(new Color(0, 0, 0, 160));
+        g2.fillRoundRect(80, 180, 240, 140, 30, 30);
+
+        // Viền sáng
+        g2.setColor(new Color(255, 255, 255, 200));
+        g2.setStroke(new BasicStroke(3));
+        g2.drawRoundRect(80, 180, 240, 140, 30, 30);
+
+        // Text "LEVEL X"
+        g2.setFont(font4); // Font lớn 60pt
+        String text = "LEVEL " + board.levelManager.getCurrentLevelNumber();
+        int x = getCenterX(text);
+        int y = 260;
+
+        // Text chính
+        g2.setColor(Color.YELLOW);
+        g2.drawString(text, x + 2, y + 2);
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y);
+
+    }
+
+    // Method: Hiển thị Level nhỏ góc trên
+    private void drawLevel() {
+        g2.setFont(font3);
+        String text = "Level " + board.levelManager.getCurrentLevelNumber();
+        int x = getCenterX(text);
+        int y = 40;
+
+        // Shadow
+        g2.setColor(new Color(0, 0, 0, 120));
+        g2.drawString(text, x + 50, y + 1);
+
+        // Text sáng
+        g2.setColor(Color.CYAN);
+        g2.drawString(text, x + 49, y);
+    }
+
+    private void drawScore() {
+        g2.setFont(font3);
+        String text  = "Score: " + board.paddle.score;
+        String text2 = "High score: " + board.paddle.highScore;
+        int x = 34;
+        int y = 25;
+        int y2 = 45;
+
+        // Shadow
+        g2.setColor(new Color(0, 0, 0, 120));
+        g2.drawString(text, x + 1, y + 1);
+        g2.drawString(text2, x + 1, y2 + 1);
+
+        // Text sáng
+        g2.setColor(Color.CYAN);
+        g2.drawString(text, x, y);
+        g2.setColor(Color.YELLOW);
+        g2.drawString(text2, x, y2);
+    }
+
     private int getCenterX(String text) {
         int length = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         int x = board.windowWidth / 2 - length / 2;
@@ -354,7 +432,6 @@ public class UI {
             plusHealth = ImageIO.read(getClass().getResource("/rsc/images/PU-Health.png"));
             plusBall = ImageIO.read(getClass().getResource("/rsc/images/PU-Ball.png"));
             shrinkPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Shrink.png"));
-            stickyPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Stick.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }

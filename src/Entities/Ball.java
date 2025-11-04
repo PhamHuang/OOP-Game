@@ -7,10 +7,9 @@ import java.awt.geom.Ellipse2D;
 
 public class Ball {
     public int x, y, diameter, count = 0;
-    public int speedX = 5, speedY = -5;
+    public int speedX = 0, speedY = -5;
     Board board;
     Paddle paddle;
-    Brick brick;
 
     public Ball(Board board) {
         this.board = board;
@@ -22,6 +21,7 @@ public class Ball {
     public void setDefaultValue() {
         diameter = 10;
         x = board.windowWidth /2 - diameter / 2;
+
         y = 530;
     }
 
@@ -42,13 +42,15 @@ public class Ball {
         if (y > board.windowHeight + 100) {
 
             {
-                paddle.health--;
                 board.playSE(6);
                 System.out.println(paddle.health);
-                paddle.x = board.windowWidth / 2 - paddle.width / 2;
-                setDefaultValue();
-                speedX = 0;
-                speedY = -5;
+                if (board.balls.isEmpty()) {
+                    paddle.health--;
+                    paddle.x = board.windowWidth / 2 - paddle.width / 2;
+                    setDefaultValue();
+                    speedX = 0;
+                    speedY = -5;
+                }
             }
         }
 
@@ -56,25 +58,18 @@ public class Ball {
 
     public void checkCollisionWithPaddle() {
         Rectangle ballRect = new Rectangle(x,y,diameter,diameter);
-        //Rectangle brickRect = new Rectangle(brick.x, brick.y,diameter,diameter);
         Rectangle paddleRect = new Rectangle(paddle.x, paddle.y + 18 , paddle.width - 4, paddle.height-60);
         if(ballRect.intersects(paddleRect)) {
             board.playSE(5);
             int paddleCenter = paddle.x + paddle.width /2;
             int ballCenter = x + diameter / 2;
             int diff = ballCenter - paddleCenter;
-            /*
-            System.out.println("Paddle top: " + paddleRect.y);
-            System.out.println("Ball bot: " + ballRect.y);
-            */
+
             if (ballRect.y <= 550) {
                 speedY = -Math.abs(speedY);
                 speedX = diff / 10;
-                //System.out.println("top");
             } else {
                 speedX *= -1;
-                //speedX += paddle.speed ;
-                //System.out.println("bottom");
             }
 
         }
@@ -86,11 +81,25 @@ public class Ball {
 
         for(Brick b : board.bricks) {
             if(!b.destroyed && getBounds().intersects(b.getBounds())) {
+                double ballCenterX = x + diameter / 2.0;
+                double ballCenterY = y + diameter / 2.0;
 
-                if (getBounds().y > b.getBounds().y || getBounds().y < b.getBounds().height) {
-                    speedY *= -1;
-                } else {
-                    speedX *= -1;
+                double distLeft   = ballCenterX - b.getBounds().x;
+                double distRight  = b.getBounds().x + b.getBounds().width - ballCenterX;
+                double distTop    = ballCenterY - b.getBounds().y;
+                double distBottom = b.getBounds().y + b.getBounds().height - ballCenterY;
+
+                if (distLeft < distRight && distLeft < distTop && distLeft < distBottom) {
+                    speedX = -Math.abs(speedX);
+                }
+                else if (distRight < distLeft && distRight < distTop && distRight < distBottom) {
+                    speedX = Math.abs(speedX);
+                }
+                else if (distTop < distBottom && distTop < distLeft && distTop < distRight) {
+                    speedY = -Math.abs(speedY);
+                }
+                else {
+                    speedY = Math.abs(speedY);
                 }
 
                 b.hit();

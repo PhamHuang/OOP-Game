@@ -10,10 +10,11 @@ import java.io.IOException;
 
 public class Paddle extends Entity {
     public int x, y, width, height, speed;
-    public static int health, lhealth;
+    public static int health;
     public static int maxHealth;
     public static boolean moveLeft = false;
     public static boolean moveRight = false;
+    public int score = 0, highScore = 0;
 
     BufferedImage paddleIMG;
 
@@ -43,6 +44,10 @@ public class Paddle extends Entity {
 
     @Override
     public void update() {
+
+        if(score > highScore) {
+            highScore = score;
+        }
 
         if (health <= 0) {
             board.gameState = GameStates.GAMEOVER;
