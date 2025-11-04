@@ -4,12 +4,16 @@ import Main.Board;
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
+import java.util.LinkedList;
 
 public class Ball {
     public int x, y, diameter, count = 0;
     public int speedX = 1, speedY = -5;
     Board board;
     Paddle paddle;
+
+    private final LinkedList<Point> trailPoints = new LinkedList<>();
+    private final int MAX_TRAIL = 10;
 
     public Ball(Board board) {
         this.board = board;
@@ -25,6 +29,12 @@ public class Ball {
     }
 
     public void update() {
+        //Lưu vị trí hiện tại của danh sách trail 
+        trailPoints.addFirst(new Point(x + diameter /2, y + diameter / 2));
+        if(trailPoints.size() > MAX_TRAIL) {
+            trailPoints.removeLast();
+        }
+
         x += speedX;
         y += speedY;
         if(x <0 || x + diameter > board.windowWidth) {
@@ -118,8 +128,24 @@ public class Ball {
     }
 
     public void draw(Graphics2D g2) {
+       
+        if(trailPoints.size() > 1) {
+            Point tail = trailPoints.getLast();
+            Point head = trailPoints.getFirst();
+
+            GradientPaint gp = new GradientPaint(
+                     tail.x, tail.y, new Color(255,255,150,0), 
+                     head.x, head.y, new Color(255,255,200,180)
+                     );
+            g2.setPaint(gp);
+            Stroke oldStroke = g2.getStroke();
+            
+            g2.setStroke(new BasicStroke(diameter * 1.2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g2.drawLine(tail.x, tail.y, head.x, head.y);
+            g2.setStroke(oldStroke);
+        }
         g2.setColor(Color.white);
         g2.fillOval(x, y, diameter, diameter);
     }
-
+   
 }
