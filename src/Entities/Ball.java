@@ -8,7 +8,7 @@ import java.util.LinkedList;
 
 public class Ball {
     public int x, y, diameter, count = 0;
-    public int speedX = 1, speedY = -5;
+    public int speedX = 0, speedY = -5;
     Board board;
     Paddle paddle;
 
@@ -24,7 +24,7 @@ public class Ball {
 
     public void setDefaultValue() {
         diameter = 10;
-        x = board.windowWidth /2 ;
+        x = board.windowWidth /2 - 5;
         y = 530;
     }
 
