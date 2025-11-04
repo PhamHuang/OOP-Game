@@ -43,10 +43,13 @@ public class Ball {
             {
                 board.playSE(6);
                 System.out.println(paddle.health);
-                paddle.x = board.windowWidth / 2 - paddle.width / 2;
-                setDefaultValue();
-                speedX = 0;
-                speedY = -5;
+                if (board.balls.isEmpty()) {
+                    paddle.health--;
+                    paddle.x = board.windowWidth / 2 - paddle.width / 2;
+                    setDefaultValue();
+                    speedX = 0;
+                    speedY = -5;
+                }
             }
         }
 
