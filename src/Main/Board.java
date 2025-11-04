@@ -112,10 +112,16 @@ public class Board extends JPanel implements ActionListener {
 
             // Kiểm tra qua level
             if (brickCount == 0) {
+
+                paddle.score += 1000;
+
+
                 if (levelManager.isLastLevel()) {
+                    paddle.highScore += 1000;
                     gameState = GameStates.MAINMENU;
                 } else {
                     levelManager.nextLevel();
+
                     resetPaddleSize(); // Reset paddle khi qua level
                 }
             }
@@ -131,7 +137,6 @@ public class Board extends JPanel implements ActionListener {
                 applyPowerUp(pu.getType());
                 pu.collect();
                 playSE(6); // Âm thanh nhận power-up
-                paddle.score += 100;
             }
         }
     }
@@ -143,6 +148,7 @@ public class Board extends JPanel implements ActionListener {
                     paddle.width = 150;
                     paddleExtended = true;
                     extendTimer = System.currentTimeMillis();
+                    paddle.score += 100;
                 }
                 break;
             case PowerUp.TYPE_SHRINK:
@@ -150,15 +156,20 @@ public class Board extends JPanel implements ActionListener {
                     paddle.width = 60;
                     paddleShrinked = true;
                     shrinkTimer = System.currentTimeMillis();
+                    paddle.score -= 100;
                 }
                 break;
             case PowerUp.TYPE_HEALTH:
                 if (paddle.health < paddle.maxHealth) {
                     paddle.health++;
+                    paddle.score += 100;
+                } else {
+                    paddle.score += 200;
                 }
                 break;
             case PowerUp.TYPE_BALL:
                 createBall();
+                paddle.score += 100;
                 break;
         }
     }

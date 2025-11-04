@@ -8,7 +8,7 @@ import java.util.LinkedList;
 
 public class Ball {
     public int x, y, diameter, count = 0;
-    public int speedX = 0, speedY = -5;
+    public int speedX = 1, speedY = -5;
     Board board;
     Paddle paddle;
 
@@ -24,8 +24,7 @@ public class Ball {
 
     public void setDefaultValue() {
         diameter = 10;
-        x = board.windowWidth /2 - diameter / 2;
-
+        x = board.windowWidth /2 ;
         y = 530;
     }
 
@@ -40,6 +39,7 @@ public class Ball {
         y += speedY;
         if(x <0 || x + diameter > board.windowWidth) {
             speedX *= -1;
+            board.playSE(5);
         }
 
         if(y <= 0 ) {
@@ -81,6 +81,7 @@ public class Ball {
             } else {
                 speedX *= -1;
             }
+
 
         }
 
