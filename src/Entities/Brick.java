@@ -29,7 +29,7 @@ public class Brick {
             imageRed = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick1.png"));
             imageYellow = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick4.png"));
             imageBlue = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick2.png"));
-            imagePur = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick5.png"));
+            imagePur = ImageIO.read(getClass().getResourceAsStream("/rsc/images/brick3.png"));
         }   catch (IOException e) {
             e.printStackTrace();
         }

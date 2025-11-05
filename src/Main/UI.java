@@ -473,7 +473,7 @@ public class UI {
             normalBrick = ImageIO.read(getClass().getResource("/rsc/images/brick2.png"));
             multiBrick1 = ImageIO.read(getClass().getResource("/rsc/images/brick1.png"));
             multiBrick2 = ImageIO.read(getClass().getResource("/rsc/images/brick4.png"));
-            unbrBrick = ImageIO.read(getClass().getResource("/rsc/images/brick5.png"));
+            unbrBrick = ImageIO.read(getClass().getResource("/rsc/images/brick3.png"));
             extendPaddle = ImageIO.read(getClass().getResource("/rsc/images/PU-Extend.png"));
             plusHealth = ImageIO.read(getClass().getResource("/rsc/images/PU-Health.png"));
             plusBall = ImageIO.read(getClass().getResource("/rsc/images/PU-Ball.png"));
